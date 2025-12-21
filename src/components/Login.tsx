@@ -2,6 +2,37 @@ import { useState } from "react";
 
 const Login = () => {
   const [loginAs, setLoginAs] = useState<"student" | "teacher">("student");
+  const [form, setForm] = useState({
+    email: "",
+    password: "",
+  });
+
+  const handleChange = (e: React.FormEvent<HTMLFormElement>) => {
+    const target = e.target;
+
+    if (!(target instanceof HTMLInputElement)) return;
+
+    if (!target.name) return;
+
+    const { name, value } = target;
+
+    setForm((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
+  };
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+
+    // TODO: pass data to the backend from here
+    console.log("form: ", form);
+
+    setForm({
+      email: "",
+      password: "",
+    });
+  };
 
   return (
     <div className="flex min-h-screen flex-col justify-center px-6 py-12 lg:px-8 bg-gray-700">
@@ -12,18 +43,39 @@ const Login = () => {
         <h3 className="flex justify-center items-center text-lg font-bold my-4 text-neutral-300">
           Login as
         </h3>
+
         <div className="flex justify-center gap-2">
-          <button type="button" className="bg-white rounded-full px-4 py-2">
-            Teacher
-          </button>
-          <button type="button" className="bg-white rounded-full px-4 py-2">
-            Student
-          </button>
+          <div className="w-fit bg-gray-600/80 p-2 rounded-full">
+            <button
+              type="button"
+              className={`rounded-full px-4 py-2 mr-2 cursor-pointer ${
+                loginAs === "teacher" ? "bg-white" : "bg-gray-700"
+              }`}
+              onClick={() => setLoginAs("teacher")}
+            >
+              Teacher
+            </button>
+            <button
+              type="button"
+              className={`rounded-full px-4 py-2 mr-2 cursor-pointer ${
+                loginAs === "student" ? "bg-white" : "bg-gray-700"
+              }`}
+              onClick={() => setLoginAs("student")}
+            >
+              Student
+            </button>
+          </div>
         </div>
       </div>
 
       <div className="mt-10 sm:mx-auto sm:w-full sm:max-w-sm">
-        <form action="#" method="POST" className="space-y-6">
+        <form
+          action="#"
+          method="POST"
+          className="space-y-6"
+          onChange={handleChange}
+          onSubmit={handleSubmit}
+        >
           <div>
             <label
               htmlFor="email"

@@ -2,6 +2,43 @@ import { useState } from "react";
 
 const Signup = () => {
   const [signupAs, setSignupAs] = useState<"student" | "teacher">("student");
+  const [form, setForm] = useState({
+    email: "",
+    password: "",
+    confirmPassword: "",
+  });
+
+  const handleChange = (e: React.ChangeEvent<HTMLFormElement>) => {
+    const target = e.target;
+    if (!(target instanceof HTMLInputElement)) return;
+
+    if (!target.name) return;
+
+    const { name, value } = target;
+
+    setForm((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
+  };
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+
+    if (form.password !== form.confirmPassword) {
+      alert("Password doesn't match. Retry.");
+    }
+
+    console.log(form);
+
+    // TODO: pass data to the backend from here
+
+    setForm({
+      email: "",
+      password: "",
+      confirmPassword: "",
+    });
+  };
 
   return (
     <div className="flex min-h-screen flex-col justify-center px-6 py-12 lg:px-8 bg-gray-700">
@@ -37,7 +74,13 @@ const Signup = () => {
       </div>
 
       <div className="mt-10 sm:mx-auto sm:w-full sm:max-w-sm">
-        <form action="#" method="POST" className="space-y-6">
+        <form
+          action="#"
+          method="POST"
+          className="space-y-6"
+          onChange={handleChange}
+          onSubmit={handleSubmit}
+        >
           <div>
             <label
               htmlFor="email"
@@ -78,6 +121,21 @@ const Signup = () => {
                 id="password"
                 type="password"
                 name="password"
+                required
+                className="block w-full rounded-md bg-white px-3 py-1.5 text-base text-gray-900 outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline-2 focus:-outline-offset-2 focus:outline-indigo-600 sm:text-sm/6 dark:bg-white/5 dark:text-white dark:outline-white/10 dark:placeholder:text-gray-500 dark:focus:outline-indigo-500"
+              />
+            </div>
+            <label
+              htmlFor="password"
+              className="block text-sm/6 font-medium text-gray-900 dark:text-gray-100 mt-2"
+            >
+              Confirm Password
+            </label>
+            <div className="mt-2">
+              <input
+                id="confirmPassword"
+                type="confirmPassword"
+                name="confirmPassword"
                 required
                 className="block w-full rounded-md bg-white px-3 py-1.5 text-base text-gray-900 outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline-2 focus:-outline-offset-2 focus:outline-indigo-600 sm:text-sm/6 dark:bg-white/5 dark:text-white dark:outline-white/10 dark:placeholder:text-gray-500 dark:focus:outline-indigo-500"
               />
