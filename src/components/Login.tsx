@@ -1,4 +1,7 @@
 import { useState } from "react";
+import { User } from "../../zodTypes/types";
+import z from "zod";
+import { useNavigate } from "react-router";
 
 const Login = () => {
   const [loginAs, setLoginAs] = useState<"student" | "teacher">("student");
@@ -6,6 +9,7 @@ const Login = () => {
     email: "",
     password: "",
   });
+  const navigate = useNavigate();
 
   const handleChange = (e: React.FormEvent<HTMLFormElement>) => {
     const target = e.target;
@@ -22,23 +26,62 @@ const Login = () => {
     }));
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const Login = async () => {
+    const res = await fetch("http://localhost:3000/login", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        email: form.email,
+        password: form.password,
+      }),
+    });
+
+    if (!res.ok) {
+      throw new Error("Login failed");
+    }
+
+    const data = await res.json();
+
+    return data;
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    // TODO: pass data to the backend from here
-    console.log("form: ", form);
+    try {
+      User.parse({ email: form.email, password: form.password });
+    } catch (error) {
+      if (error instanceof z.ZodError) {
+        console.log(error);
+      } else {
+        console.log("Something went wrong");
+      }
+    }
 
-    setForm({
-      email: "",
-      password: "",
-    });
+    try {
+      const result = await Login();
+
+      localStorage.setItem("attendance_token", result.token);
+
+      setForm({
+        email: "",
+        password: "",
+      });
+
+      navigate("/");
+    } catch (error) {
+      alert("email or password is wrong");
+      console.log("Failed to login", error);
+    }
   };
 
   return (
     <div className="flex min-h-screen flex-col justify-center px-6 py-12 lg:px-8 bg-gray-700">
       <div className="sm:mx-auto sm:w-full sm:max-w-sm">
         <h2 className="mt-10 text-center text-2xl/9 font-bold tracking-tight text-gray-900 dark:text-white">
-          Sign in to your account
+          Log in to your account
         </h2>
         <h3 className="flex justify-center items-center text-lg font-bold my-4 text-neutral-300">
           Login as
@@ -127,13 +170,13 @@ const Login = () => {
               type="submit"
               className="flex w-full justify-center rounded-md bg-indigo-600 px-3 py-1.5 text-sm/6 font-semibold text-white shadow-xs hover:bg-indigo-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:bg-indigo-500 dark:shadow-none dark:hover:bg-indigo-400 dark:focus-visible:outline-indigo-500"
             >
-              Sign in
+              Log in
             </button>
           </div>
         </form>
 
         <p className="mt-10 text-center text-sm/6 text-gray-500 dark:text-gray-400">
-          Not a member?{" "}
+          Not a member ?{" "}
           <a
             href="/signup"
             className="font-semibold text-indigo-600 hover:text-indigo-500 dark:text-indigo-400 dark:hover:text-indigo-300"

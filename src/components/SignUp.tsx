@@ -1,4 +1,7 @@
 import { useState } from "react";
+import { User } from "../../zodTypes/types";
+import * as z from "zod";
+import { useNavigate } from "react-router";
 
 const Signup = () => {
   const [signupAs, setSignupAs] = useState<"student" | "teacher">("student");
@@ -7,6 +10,7 @@ const Signup = () => {
     password: "",
     confirmPassword: "",
   });
+  const navigate = useNavigate();
 
   const handleChange = (e: React.ChangeEvent<HTMLFormElement>) => {
     const target = e.target;
@@ -22,8 +26,30 @@ const Signup = () => {
     }));
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const Signup = async () => {
+    const res = await fetch("http://localhost:3000/signup", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(form),
+    });
+
+    return res;
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+
+    try {
+      User.parse({ email: form.email, password: form.password });
+    } catch (error) {
+      if (error instanceof z.ZodError) {
+        console.log(error);
+      } else {
+        console.log("Something went wrong.");
+      }
+    }
 
     if (form.password !== form.confirmPassword) {
       alert("Password doesn't match. Retry.");
@@ -31,13 +57,19 @@ const Signup = () => {
 
     console.log(form);
 
-    // TODO: pass data to the backend from here
-
-    setForm({
-      email: "",
-      password: "",
-      confirmPassword: "",
-    });
+    try {
+      const res = await Signup();
+      if (res.ok) {
+        navigate("/login");
+        setForm({
+          email: "",
+          password: "",
+          confirmPassword: "",
+        });
+      }
+    } catch (error) {
+      console.log("Failed to signup", error);
+    }
   };
 
   return (

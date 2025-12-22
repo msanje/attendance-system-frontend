@@ -5,6 +5,8 @@ import App from "./App.tsx";
 import { BrowserRouter, Route, Routes } from "react-router";
 import SignUp from "./components/SignUp.tsx";
 import Login from "./components/Login.tsx";
+import TeacherView from "./components/TeacherView.tsx";
+import StudentView from "./components/StudentView.tsx";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
@@ -13,6 +15,8 @@ createRoot(document.getElementById("root")!).render(
         <Route path="/" element={<App />} />
         <Route path="/signup" element={<SignUp />} />
         <Route path="/login" element={<Login />} />
+        <Route path="/student" element={<StudentView />} />
+        <Route path="/teacher" element={<TeacherView />} />
       </Routes>
     </BrowserRouter>
   </StrictMode>
