@@ -63,7 +63,10 @@ const Login = () => {
     try {
       const result = await Login();
 
-      localStorage.setItem("attendance_token", result.token);
+      console.log("result: ", result);
+      console.log("result.token: ", result.jwt_token);
+
+      localStorage.setItem("attendance_token", result.jwt_token);
 
       setForm({
         email: "",
