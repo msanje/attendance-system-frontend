@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import CreateClass from "./CreateClass";
 
 const TeacherView = () => {

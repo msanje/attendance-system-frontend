@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { User } from "../../zodTypes/types";
+import { UserSchema } from "../../zodTypes/types";
 import z from "zod";
 import { useNavigate } from "react-router";
 
@@ -35,6 +35,7 @@ const Login = () => {
       body: JSON.stringify({
         email: form.email,
         password: form.password,
+        role: loginAs,
       }),
     });
 
@@ -51,7 +52,11 @@ const Login = () => {
     e.preventDefault();
 
     try {
-      User.parse({ email: form.email, password: form.password });
+      UserSchema.parse({
+        email: form.email,
+        password: form.password,
+        role: loginAs,
+      });
     } catch (error) {
       if (error instanceof z.ZodError) {
         console.log(error);
