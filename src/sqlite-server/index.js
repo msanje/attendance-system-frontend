@@ -1,14 +1,17 @@
 import express from "express";
 import Database from "better-sqlite3";
+import cors from "cors";
 
 const app = express();
 app.use(express.json());
+app.use(cors());
 
 // open (or create) database file
 const db = new Database("dev.sqlite");
 
 // user schema for authentication
-db.prepare(`
+db.prepare(
+  `
   CREATE TABLE IF NOT EXISTS users (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
 
@@ -24,7 +27,8 @@ db.prepare(`
     created_at INTEGER NOT NULL,
     updated_at INTEGER NOT NULL
   )  
-`);
+`,
+).run();
 
 // schema lives here (for now)
 db.prepare(
@@ -243,30 +247,66 @@ app.post("/api/teachers", (req, res) => {
   res.json({ id: result.lastInsertRowid });
 });
 
-app.post("/signup", async (req, res) => {
-  const body = await req.body;
-  const { email, password, role } = body;
+app.post("/api/signup", async (req, res) => {
+  const {
+    username,
+    first_name,
+    last_name,
+    email,
+    password,
+    role,
+    created_at,
+    updated_at,
+  } = await req.body;
 
-  if (!email || !password || !role) {
-    throw new Error("email, password or role doesn't exist");
-  }
+  // TODO: hash password here
+  const password_hash = password;
 
-  res.status(200).json({
-    msg: "User Created successfully",
-  });
+  const result = db
+    .prepare(
+      "INSERT INTO users(username, first_name, last_name, email, password_hash, role, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+    )
+    .run(
+      username,
+      first_name,
+      last_name,
+      email,
+      password_hash,
+      role,
+      created_at,
+      updated_at,
+    );
+
+  // res.status(200).json({
+  //   msg: "User Created successfully",
+  // });
+
+  res.json({ id: result.lastInsertRowid });
 });
 
-app.post("/login", async (req, res) => {
+app.post("/api/login", async (req, res) => {
   const body = await req.body;
   const { email, password, role } = body;
 
-  if (!email || !password || !role) {
-    throw new Error("email, password or role doesn't exist");
+  // TODO: hash password here
+  const hash_password = password;
+
+  const user = db
+    .prepare("SELECT id, password_hash, role FROM users WHERE email = ?")
+    .get(email);
+
+  if (!user) {
+    return res.status(401).json({ error: "Invalid credentials" });
   }
 
-  res.status(200).json({
-    msg: "Login Success",
-  });
+  if (user.password_hash !== hash_password) {
+    return res.status(401).json({ error: "Invalid credentials" });
+  }
+  if (user.role !== role) {
+    return res.status(403).json({ error: "Role mismatch" });
+  }
+
+  res.json({ id: user.id, role: user.role });
 });
 
 app.listen(3000, () => {

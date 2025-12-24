@@ -2,8 +2,16 @@ import Database from "better-sqlite3";
 import students from "./data/students.js";
 import classes from "./data/classes.js";
 import teachers from "./data/teachers.js";
+import users from "./data/users.js";
 
 const db = new Database("dev.sqlite");
+
+const insertUser = db.prepare(`
+  INSERT INTO users (
+    username, first_name, last_name, email, password_hash, role, created_at, updated_at 
+  )
+  VALUES (?, ?, ?, ?, ?, ?, ?, ?)  
+`);
 
 const insertStudent = db.prepare(`
   INSERT INTO students (
@@ -25,6 +33,19 @@ const insertClass = db.prepare(`
   )
   VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)  
 `);
+
+for (const user of users) {
+  insertUser.run(
+    user.username,
+    user.first_name,
+    user.last_name,
+    user.email,
+    user.password_hash,
+    user.role,
+    user.created_at,
+    user.updated_at,
+  );
+}
 
 for (const student of students) {
   insertStudent.run(
