@@ -27,7 +27,7 @@ const Login = () => {
   };
 
   const Login = async () => {
-    const res = await fetch("http://localhost:3000/login", {
+    const res = await fetch("http://localhost:3000/api/login", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -86,20 +86,20 @@ const Login = () => {
   };
 
   return (
-    <div className="flex min-h-screen flex-col justify-center px-6 py-12 lg:px-8 bg-gray-700">
+    <div className="flex min-h-screen flex-col justify-center bg-gray-700 px-6 py-12 lg:px-8">
       <div className="sm:mx-auto sm:w-full sm:max-w-sm">
         <h2 className="mt-10 text-center text-2xl/9 font-bold tracking-tight text-gray-900 dark:text-white">
           Log in to your account
         </h2>
-        <h3 className="flex justify-center items-center text-lg font-bold my-4 text-neutral-300">
+        <h3 className="my-4 flex items-center justify-center text-lg font-bold text-neutral-300">
           Login as
         </h3>
 
         <div className="flex justify-center gap-2">
-          <div className="w-fit bg-gray-600/80 p-2 rounded-full">
+          <div className="w-fit rounded-full bg-gray-600/80 p-2">
             <button
               type="button"
-              className={`rounded-full px-4 py-2 mr-2 cursor-pointer ${
+              className={`mr-2 cursor-pointer rounded-full px-4 py-2 ${
                 loginAs === "teacher" ? "bg-white" : "bg-gray-700"
               }`}
               onClick={() => setLoginAs("teacher")}
@@ -108,7 +108,7 @@ const Login = () => {
             </button>
             <button
               type="button"
-              className={`rounded-full px-4 py-2 mr-2 cursor-pointer ${
+              className={`mr-2 cursor-pointer rounded-full px-4 py-2 ${
                 loginAs === "student" ? "bg-white" : "bg-gray-700"
               }`}
               onClick={() => setLoginAs("student")}

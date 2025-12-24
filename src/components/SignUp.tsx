@@ -6,6 +6,9 @@ import { useNavigate } from "react-router";
 const Signup = () => {
   const [signupAs, setSignupAs] = useState<"student" | "teacher">("student");
   const [form, setForm] = useState({
+    username: "",
+    first_name: "",
+    last_name: "",
     email: "",
     password: "",
     confirmPassword: "",
@@ -33,11 +36,18 @@ const Signup = () => {
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
+        username: form.username,
+        first_name: form.first_name,
+        last_name: form.last_name,
         email: form.email,
         password: form.password,
         role: signupAs,
+        created_at: Date.now(),
+        updated_at: Date.now(),
       }),
     });
+
+    console.log("res: ", res);
 
     return res;
   };
@@ -70,6 +80,9 @@ const Signup = () => {
       if (res.ok) {
         navigate("/login");
         setForm({
+          username: "",
+          first_name: "",
+          last_name: "",
           email: "",
           password: "",
           confirmPassword: "",
@@ -123,10 +136,63 @@ const Signup = () => {
         >
           <div>
             <label
+              htmlFor="username"
+              className="block text-sm/6 font-medium text-gray-900 dark:text-gray-100"
+            >
+              Username
+            </label>
+            <div className="mt-2">
+              <input
+                id="username"
+                type="username"
+                name="username"
+                required
+                className="block w-full rounded-md bg-white px-3 py-1.5 text-base text-gray-900 outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline-2 focus:-outline-offset-2 focus:outline-indigo-600 sm:text-sm/6 dark:bg-white/5 dark:text-white dark:outline-white/10 dark:placeholder:text-gray-500 dark:focus:outline-indigo-500"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label
+              htmlFor="first_name"
+              className="block text-sm/6 font-medium text-gray-900 dark:text-gray-100"
+            >
+              First Name
+            </label>
+            <div className="mt-2">
+              <input
+                id="first_name"
+                type="first_name"
+                name="first_name"
+                required
+                className="block w-full rounded-md bg-white px-3 py-1.5 text-base text-gray-900 outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline-2 focus:-outline-offset-2 focus:outline-indigo-600 sm:text-sm/6 dark:bg-white/5 dark:text-white dark:outline-white/10 dark:placeholder:text-gray-500 dark:focus:outline-indigo-500"
+              />
+            </div>
+          </div>
+          <div>
+            <label
+              htmlFor="last_name"
+              className="block text-sm/6 font-medium text-gray-900 dark:text-gray-100"
+            >
+              Last Name
+            </label>
+            <div className="mt-2">
+              <input
+                id="last_name"
+                type="last_name"
+                name="last_name"
+                required
+                className="block w-full rounded-md bg-white px-3 py-1.5 text-base text-gray-900 outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline-2 focus:-outline-offset-2 focus:outline-indigo-600 sm:text-sm/6 dark:bg-white/5 dark:text-white dark:outline-white/10 dark:placeholder:text-gray-500 dark:focus:outline-indigo-500"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label
               htmlFor="email"
               className="block text-sm/6 font-medium text-gray-900 dark:text-gray-100"
             >
-              Email address
+              Email
             </label>
             <div className="mt-2">
               <input
@@ -147,14 +213,6 @@ const Signup = () => {
               >
                 Password
               </label>
-              <div className="text-sm">
-                <a
-                  href="/"
-                  className="font-semibold text-indigo-600 hover:text-indigo-500 dark:text-indigo-400 dark:hover:text-indigo-300"
-                >
-                  Forgot password?
-                </a>
-              </div>
             </div>
             <div className="mt-2">
               <input
@@ -187,7 +245,7 @@ const Signup = () => {
               type="submit"
               className="flex w-full justify-center rounded-md bg-indigo-600 px-3 py-1.5 text-sm/6 font-semibold text-white shadow-xs hover:bg-indigo-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:bg-indigo-500 dark:shadow-none dark:hover:bg-indigo-400 dark:focus-visible:outline-indigo-500"
             >
-              Sign in
+              Sign Up
             </button>
           </div>
         </form>

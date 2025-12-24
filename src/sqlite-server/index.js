@@ -4,7 +4,12 @@ import cors from "cors";
 
 const app = express();
 app.use(express.json());
-app.use(cors());
+app.use(
+  cors({
+    origin: "http://localhost:5173",
+    credentials: true,
+  }),
+);
 
 // open (or create) database file
 const db = new Database("dev.sqlite");
@@ -262,6 +267,18 @@ app.post("/api/signup", async (req, res) => {
   // TODO: hash password here
   const password_hash = password;
 
+  console.log(
+    "credentials: ",
+    username,
+    first_name,
+    last_name,
+    email,
+    password_hash,
+    role,
+    created_at,
+    updated_at,
+  );
+
   const result = db
     .prepare(
       "INSERT INTO users(username, first_name, last_name, email, password_hash, role, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
@@ -281,12 +298,17 @@ app.post("/api/signup", async (req, res) => {
   //   msg: "User Created successfully",
   // });
 
+  console.log("result: ", result);
+
   res.json({ id: result.lastInsertRowid });
 });
 
 app.post("/api/login", async (req, res) => {
   const body = await req.body;
   const { email, password, role } = body;
+
+  console.log("email: ", email);
+  console.log("password: ", password);
 
   // TODO: hash password here
   const hash_password = password;
