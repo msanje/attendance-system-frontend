@@ -86,8 +86,6 @@ db.prepare(
 
     class_code TEXT NOT NULL UNIQUE,
     subject TEXT NOT NULL,
-    level NUMBER NOT NULL,
-
 
     status TEXT NOT NULL,
     title TEXT NOT NULL,
@@ -113,9 +111,14 @@ app.get("/", (req, res) => {
   res.send("hello world");
 });
 
-app.get("/me", (req, res) => {
-  // TODO: return user profile
-  res.send("hello world");
+app.get("/me", async (req, res) => {
+  const { email } = await req.body();
+
+  const user = db
+    .prepare("SELECT id, password_hash, role FROM users WHERE email = ?")
+    .get(email);
+
+  res.json(user);
 });
 
 // read
@@ -174,8 +177,8 @@ app.post("/api/classes", (req, res) => {
 
 // read
 app.get("/api/students", (req, res) => {
-  const users = db.prepare("SELECT * FROM students").all();
-  res.json(users);
+  const students = db.prepare("SELECT * FROM students").all();
+  res.json(students);
 });
 
 // write
@@ -329,6 +332,35 @@ app.post("/api/login", async (req, res) => {
   }
 
   res.json({ id: user.id, role: user.role });
+});
+
+app.post("/class/create", (req, res) => {
+  const {
+    classCode,
+    subject,
+    level,
+    status,
+    title,
+    description,
+    instructor,
+    noOfStudents,
+    startTime,
+    endTime,
+    duration,
+    preReq,
+    syllabus,
+    references,
+    primaryLanguage,
+    difficulty,
+  } = req.body;
+
+  const result = db
+    .prepare(
+      "INSERT INTO classes (class_code, subject, level, status, title, description, instructor, no_of_students, start_time, end_time, duration, pre_req, syllabus, reference_links, primary_language, difficulty) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+    )
+    .run();
+
+  res.json({ id: result.lastInsertRowid });
 });
 
 app.listen(3000, () => {
