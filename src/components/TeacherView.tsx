@@ -1,5 +1,5 @@
 import { classes } from "../dummy/classes";
-import { upcomingClasses } from "../dummy/upcomingclasses";
+import { upcomingClasses } from "../dummy/upcomingClasses";
 import ClassCard from "./ClassCard";
 import StartClassCard from "./StartClassCard";
 

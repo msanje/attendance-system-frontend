@@ -7,6 +7,25 @@ app.use(express.json());
 // open (or create) database file
 const db = new Database("dev.sqlite");
 
+// user schema for authentication
+db.prepare(`
+  CREATE TABLE IF NOT EXISTS users (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+
+    username TEXT NOT NULL UNIQUE,
+    first_name TEXT NOT NULL,
+    last_name TEXT NOT NULL,
+
+    email TEXT NOT NULL UNIQUE,
+    password_hash TEXT NOT NULL,
+
+    role TEXT NOT NULL,
+
+    created_at INTEGER NOT NULL,
+    updated_at INTEGER NOT NULL
+  )  
+`);
+
 // schema lives here (for now)
 db.prepare(
   `
@@ -82,6 +101,11 @@ db.prepare(
 ).run();
 
 app.get("/", (req, res) => {
+  res.send("hello world");
+});
+
+app.get("/me", (req, res) => {
+  // TODO: return user profile
   res.send("hello world");
 });
 
@@ -217,6 +241,32 @@ app.post("/api/teachers", (req, res) => {
     );
 
   res.json({ id: result.lastInsertRowid });
+});
+
+app.post("/signup", async (req, res) => {
+  const body = await req.body;
+  const { email, password, role } = body;
+
+  if (!email || !password || !role) {
+    throw new Error("email, password or role doesn't exist");
+  }
+
+  res.status(200).json({
+    msg: "User Created successfully",
+  });
+});
+
+app.post("/login", async (req, res) => {
+  const body = await req.body;
+  const { email, password, role } = body;
+
+  if (!email || !password || !role) {
+    throw new Error("email, password or role doesn't exist");
+  }
+
+  res.status(200).json({
+    msg: "Login Success",
+  });
 });
 
 app.listen(3000, () => {
