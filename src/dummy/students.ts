@@ -1,17 +1,4 @@
-type Student = {
-  id: string;
-  name: string;
-  profile: {
-    age: number;
-    primaryLanguage: string;
-  };
-  bio: string;
-  createdAt: number;
-  updatedAt: number;
-  isActive: boolean;
-};
-
-export const students: Student[] = [
+export const students = [
   {
     id: "7o0DwVp64q6HM9WOMwNE+Q==",
     name: "Akaash",

@@ -1,32 +1,28 @@
-import { useState } from "react";
-import CreateClass from "./CreateClass";
+import { classes } from "../dummy/classes";
+import { upcomingClasses } from "../dummy/upcomingclasses";
+import ClassCard from "./ClassCard";
+import StartClassCard from "./StartClassCard";
 
 const TeacherView = () => {
-  const teacher = "Ramkrishna";
-  const [classes, setClasses] = useState([
-    "mathematics 101",
-    "physics 101",
-    "computer science 101",
-  ]);
-
   return (
-    <div className="min-h-screen bg-gray-700 p-12">
-      <p className="block my-4 text-xl">
-        Logged in a Teacher: <span className="text-blue-300">{teacher}</span>
-      </p>
-      <h1 className="text-4xl text-white mb-4">Your Classes</h1>
-      <div className="flex flex-col">
-        {classes.map((cls) => (
-          <a
-            href={`/${cls}`}
-            key={cls}
-            className="my-2 underline text-sky-500 cursor-pointer"
-          >
-            {cls}
-          </a>
-        ))}
+    <div className="flex justify-between">
+      <div className="custom-scrollbar h-150 overflow-y-auto p-4">
+        <ClassCard classes={classes} />
       </div>
-      <CreateClass />
+
+      <button
+        type="button"
+        className="h-8 w-28 cursor-pointer self-center rounded-md border-2 bg-gray-400"
+      >
+        Create Class
+      </button>
+
+      <div className="flex flex-col gap-2">
+        <h1 className="text-xl">Your Upcoming Classes: </h1>
+        <div className="custom-scrollbar h-135 overflow-y-auto p-4">
+          <StartClassCard classes={upcomingClasses} />
+        </div>
+      </div>
     </div>
   );
 };
