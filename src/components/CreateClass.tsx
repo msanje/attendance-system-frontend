@@ -1,10 +1,31 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { fields, labels, placeholderData } from "../dummy/placeholders";
 import OptionalElements from "./OptionalElements";
 
+export type FormElements = {
+  class_code: string;
+  subject: string;
+  title: string;
+  description: string;
+  instructor: string;
+  start_time: string;
+  end_time: string;
+};
+
+export type OptionalFormElements = {
+  pre_req: string[];
+  syllabus: string[];
+  references: string[];
+  primary_language: string;
+  difficulty: string;
+};
+
+type FormKey = keyof FormElements;
+type OptionalKey = keyof OptionalFormElements;
+
 const CreateClass = () => {
   const [optional, setOptional] = useState<boolean>(false);
-  const [form, setForm] = useState({
+  const [form, setForm] = useState<FormElements>({
     class_code: "",
     subject: "",
     title: "",
@@ -13,14 +34,29 @@ const CreateClass = () => {
     start_time: "",
     end_time: "",
   });
+  const [optionalFormElements, setOptionalFormElements] =
+    useState<OptionalFormElements>({
+      pre_req: [],
+      syllabus: [],
+      references: [],
+      primary_language: "",
+      difficulty: "",
+    });
+  const required =
+    form.class_code.length > 0 &&
+    form.subject.length > 0 &&
+    form.description.length > 0 &&
+    form.title.length > 0 &&
+    form.description.length > 0 &&
+    form.instructor.length > 0 &&
+    form.start_time.length > 0 &&
+    form.end_time.length > 0;
 
-  useEffect(() => {
-    console.log(optional);
-  }, [optional]);
+  const isFormKey = (key: string): key is FormKey => key in form;
+  const isOptionalKey = (key: string): key is OptionalKey =>
+    key in optionalFormElements;
 
-  const [className, setClassName] = useState("");
-
-  const handleChange = (e: React.ChangeEvent<HTMLFormElement>) => {
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const target = e.target;
     if (!(target instanceof HTMLInputElement)) return;
 
@@ -28,21 +64,42 @@ const CreateClass = () => {
 
     const { name, value } = target;
 
-    setForm((prev) => ({
-      ...prev,
-      [name]: value,
-    }));
+    if (!name) return;
+
+    if (isFormKey(name)) {
+      setForm((prev) => ({
+        ...prev,
+        [name]: value,
+      }));
+    }
+
+    if (isOptionalKey(name)) {
+      if (name === "pre_req" || name === "syllabus" || name === "references") {
+        const index = Number(target.dataset.index);
+
+        setOptionalFormElements((prev) => {
+          const next = [...prev[name]];
+          next[index] = value;
+
+          return { ...prev, [name]: next };
+        });
+      } else {
+        setOptionalFormElements((prev) => ({
+          ...prev,
+          [name]: value,
+        }));
+      }
+    }
   };
 
   const handleSubmit = () => {
-    console.log("className: ", className);
-
     console.log("form: ", form);
+    console.log("optionalFormElements: ", optionalFormElements);
   };
 
   return (
     <div className="flex h-screen w-full justify-center">
-      <div className="mt-20 h-fit w-120 rounded-2xl border-2 border-black bg-white p-8 shadow-2xl">
+      <div className="mt-20 h-fit w-120 rounded-2xl border-2 border-black p-8 shadow-2xl">
         <div className="mb-8 text-center">
           <h1 className="mb-2 text-3xl font-bold text-slate-800">
             Create a Class
@@ -53,13 +110,7 @@ const CreateClass = () => {
         </div>
 
         <div className="space-y-4">
-          <form
-            action="#"
-            method="POST"
-            className="grid grid-cols-2 gap-x-6 gap-y-4"
-            onChange={handleChange}
-            onSubmit={handleSubmit}
-          >
+          <div className="grid grid-cols-2 gap-x-6 gap-y-4">
             {fields.map((field) => {
               const isWide =
                 field === "title" ||
@@ -81,33 +132,40 @@ const CreateClass = () => {
                     id={field}
                     type="text"
                     name={field}
-                    // value={value}
                     placeholder={`e.g., ${placeholderData[field]}`}
-                    onChange={(e) => setClassName(e.target.value)}
-                    // className={`${"h-6 w-fit rounded-sm border border-slate-300 px-4 py-3 text-xs placeholder-slate-400 transition-all focus:border-transparent focus:ring focus:ring-blue-500 focus:outline-none"}`}
+                    onChange={(e) => handleChange(e)}
                     className="h-8 w-full rounded-sm border px-4 py-3 text-xs focus:ring focus:ring-blue-500 focus:outline-none"
                   />
                 </div>
               );
             })}
-          </form>
-          <button
-            type="submit"
-            onClick={() => setOptional(!optional)}
-            className={`cursor-pointer text-sm font-medium text-slate-700 ${optional ? "text-blue-500" : ""}`}
-          >
-            Optional:
-          </button>
+          </div>
 
-          <OptionalElements selected={optional} />
+          <div className="flex w-full flex-col gap-2">
+            <button
+              type="button"
+              onClick={() => setOptional(!optional)}
+              className={`cursor-pointer self-start text-sm font-medium text-slate-700 ${optional ? "text-blue-500" : ""}`}
+            >
+              Optional:
+            </button>
 
-          <button
-            type="submit"
-            className="w-full transform cursor-pointer rounded-lg bg-linear-to-r from-blue-600 to-blue-700 py-3 font-semibold text-white shadow-lg transition-all duration-200 hover:-translate-y-0.5 hover:from-blue-700 hover:to-blue-800 hover:shadow-xl active:translate-y-0"
-          >
-            Create Class
-          </button>
+            {optional && (
+              <div>
+                <OptionalElements handleChange={handleChange} />
+              </div>
+            )}
+          </div>
         </div>
+
+        <button
+          type="submit"
+          className={`mt-4 w-full transform rounded-lg bg-linear-to-r py-3 font-semibold text-white shadow-lg ${required ? "cursor-pointer from-blue-600 to-blue-700 transition-all duration-200 hover:-translate-y-0.5 hover:from-blue-700 hover:to-blue-800 hover:shadow-xl active:translate-y-0" : "cursor-normal from-gray-500 to-gray-600"}`}
+          onClick={handleSubmit}
+          disabled={!required}
+        >
+          Create Class
+        </button>
       </div>
     </div>
   );
