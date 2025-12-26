@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import "./App.css";
 import { getDate, getDay, getTime } from "./utils/helper";
+import TeacherView from "./components/TeacherView";
 
 function App() {
   // TODO: get token from local storage
@@ -69,6 +70,7 @@ function App() {
           P
         </button>
       </div>
+      <TeacherView />
     </div>
   );
 }

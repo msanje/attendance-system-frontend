@@ -7,6 +7,7 @@ import SignUp from "./components/SignUp.tsx";
 import Login from "./components/Login.tsx";
 import TeacherView from "./components/TeacherView.tsx";
 import StudentView from "./components/StudentView.tsx";
+import CreateClass from "./components/CreateClass.tsx";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
@@ -17,7 +18,8 @@ createRoot(document.getElementById("root")!).render(
         <Route path="/login" element={<Login />} />
         <Route path="/student" element={<StudentView />} />
         <Route path="/teacher" element={<TeacherView />} />
+        <Route path="create" element={<CreateClass />} />
       </Routes>
     </BrowserRouter>
-  </StrictMode>
+  </StrictMode>,
 );

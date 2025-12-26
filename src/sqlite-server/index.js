@@ -112,7 +112,7 @@ app.get("/", (req, res) => {
 });
 
 app.get("/me", async (req, res) => {
-  const { email } = await req.body();
+  const { email } = await req.body;
 
   const user = db
     .prepare("SELECT id, password_hash, role FROM users WHERE email = ?")
