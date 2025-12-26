@@ -205,7 +205,11 @@ const CreateClass = () => {
                 </div>
               );
             })}
-            <span className="text-slate-400">Duration: {duration}</span>
+            {duration && (
+              <span className="col-span-2 w-full text-xs text-slate-400">
+                Duration: {duration}
+              </span>
+            )}
           </div>
 
           <div className="flex w-full flex-col gap-2">
