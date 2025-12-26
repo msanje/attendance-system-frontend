@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import {
   fields,
   labels,
@@ -21,7 +21,7 @@ export type FormElements = {
 export type OptionalFormElements = {
   pre_req: string[];
   syllabus: string[];
-  references: string[];
+  reference_links: string[];
   primary_language: string;
   difficulty: string;
 };
@@ -44,7 +44,7 @@ const CreateClass = () => {
     useState<OptionalFormElements>({
       pre_req: [],
       syllabus: [],
-      references: [],
+      reference_links: [],
       primary_language: "English",
       difficulty: "",
     });
@@ -57,18 +57,7 @@ const CreateClass = () => {
     form.instructor.length > 0 &&
     form.start_time.length > 0 &&
     form.end_time.length > 0;
-  // const duration = Number(form.end_time) - Number(form.start_time);
   const duration = getDuration(form.start_time, form.end_time);
-
-  useEffect(() => {
-    console.log("start_time: ", form.start_time);
-    console.log("end_time: ", form.end_time);
-
-    console.log("----------");
-
-    console.log("typeof start_time: ", typeof form.start_time);
-    console.log("typeof end_time: ", typeof form.end_time);
-  }, [form]);
 
   const isFormKey = (key: string): key is FormKey => key in form;
   const isOptionalKey = (key: string): key is OptionalKey =>
@@ -100,7 +89,11 @@ const CreateClass = () => {
     }
 
     if (isOptionalKey(name)) {
-      if (name === "pre_req" || name === "syllabus" || name === "references") {
+      if (
+        name === "pre_req" ||
+        name === "syllabus" ||
+        name === "reference_links"
+      ) {
         const index = Number(target.dataset.index);
 
         setOptionalFormElements((prev) => {
@@ -118,14 +111,16 @@ const CreateClass = () => {
     }
   };
 
-  const handleSubmit = () => {
-    // TODOs:
-    // Start time cannot be less then end time.
-    // End time has to be more then or equal to 30 minutes.
-    // Need to infer the duration from start_time and end_time
+  const handleSubmit = async () => {
+    const res = await fetch("http://localhost:3000/api/classes", {
+      method: "POST",
+      body: JSON.stringify({ ...form, duration, ...optionalFormElements }),
+      headers: {
+        "Content-Type": "application/json",
+      },
+    });
 
-    console.log("form: ", form);
-    console.log("optionalFormElements: ", optionalFormElements);
+    return res;
   };
 
   return (

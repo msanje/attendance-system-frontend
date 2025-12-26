@@ -87,7 +87,7 @@ db.prepare(
     class_code TEXT NOT NULL UNIQUE,
     subject TEXT NOT NULL,
 
-    status TEXT NOT NULL,
+    status TEXT NOT NULL DEFAULT 'active',
     title TEXT NOT NULL,
     description TEXT NOT NULL,
 
@@ -132,12 +132,9 @@ app.post("/api/classes", (req, res) => {
   const {
     class_code,
     subject,
-    level,
-    status,
     title,
     description,
     instructor,
-    no_of_students,
     start_time,
     end_time,
     duration,
@@ -148,20 +145,34 @@ app.post("/api/classes", (req, res) => {
     difficulty,
   } = req.body;
 
+  console.log(
+    "body: ",
+    class_code,
+    subject,
+    title,
+    description,
+    instructor,
+    start_time,
+    end_time,
+    duration,
+    pre_req,
+    syllabus,
+    reference_links,
+    primary_language,
+    difficulty,
+  );
+
   // TODO: don't post if already exists.
   const result = db
     .prepare(
-      "INSERT INTO classes(class_code, subject, level, status, title, description, instructor, no_of_students, start_time, end_time, duration, pre_req, syllabus, reference_links, primary_language, difficulty)  VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+      "INSERT INTO classes(class_code, subject, title, description, instructor, start_time, end_time, duration, pre_req, syllabus, reference_links, primary_language, difficulty) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
     )
     .run(
       class_code,
       subject,
-      level,
-      status,
       title,
       description,
       instructor,
-      no_of_students,
       start_time,
       end_time,
       duration,
@@ -338,7 +349,6 @@ app.post("/class/create", (req, res) => {
   const {
     classCode,
     subject,
-    level,
     status,
     title,
     description,
@@ -356,7 +366,7 @@ app.post("/class/create", (req, res) => {
 
   const result = db
     .prepare(
-      "INSERT INTO classes (class_code, subject, level, status, title, description, instructor, no_of_students, start_time, end_time, duration, pre_req, syllabus, reference_links, primary_language, difficulty) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+      "INSERT INTO classes (class_code, subject, status, title, description, instructor, no_of_students, start_time, end_time, duration, pre_req, syllabus, reference_links, primary_language, difficulty) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
     )
     .run();
 

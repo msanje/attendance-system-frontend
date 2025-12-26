@@ -32,7 +32,6 @@ export const getDuration = (startTime: string, endTime: string): string => {
   const endTimeUnixMs = new Date(endTime).getTime();
 
   const diff = endTimeUnixMs - startTimeUnixMs;
-  console.log("diff: ", diff);
 
   if (diff < 1800000) {
     return `Duration cannot be less then 30 Minutes`;
