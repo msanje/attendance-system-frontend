@@ -10,7 +10,7 @@ export const optionalData = {
   difficulty: "Easy",
 };
 
-export const labels: Record<Field, string> = {
+export const labels: Record<Field | OptionalField, string> = {
   class_code: "Class Code",
   subject: "Subject",
   title: "Title",
@@ -35,7 +35,7 @@ export const fields: Field[] = [
   "end_time",
 ];
 
-export const optionalFields: Field[] = [
+export const optionalFields: OptionalField[] = [
   "pre_req",
   "syllabus",
   "references",
@@ -52,9 +52,4 @@ export const placeholderData = {
   instructor: "Instructor Name",
   start_time: "2025-01-01 10:00 AM",
   end_time: "2025-01-01 11:30 AM",
-  pre_req: "Basic computer knowledge",
-  syllabus: "Variables, functions, arrays, and DOM basics",
-  references: "MDN Web Docs, JavaScript.info",
-  primary_language: "English",
-  difficulty: "Easy",
 };

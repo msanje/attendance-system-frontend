@@ -1,5 +1,10 @@
 import { useState } from "react";
-import { fields, labels, placeholderData } from "../dummy/placeholders";
+import {
+  fields,
+  labels,
+  placeholderData,
+  type Field,
+} from "../dummy/placeholders";
 import OptionalElements from "./OptionalElements";
 
 export type FormElements = {
@@ -26,7 +31,7 @@ type OptionalKey = keyof OptionalFormElements;
 const CreateClass = () => {
   const [optional, setOptional] = useState<boolean>(false);
   const [form, setForm] = useState<FormElements>({
-    class_code: "",
+    class_code: "CLS-001",
     subject: "",
     title: "",
     description: "",
@@ -39,7 +44,7 @@ const CreateClass = () => {
       pre_req: [],
       syllabus: [],
       references: [],
-      primary_language: "",
+      primary_language: "English",
       difficulty: "",
     });
   const required =
@@ -56,9 +61,17 @@ const CreateClass = () => {
   const isOptionalKey = (key: string): key is OptionalKey =>
     key in optionalFormElements;
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>,
+  ) => {
     const target = e.target;
-    if (!(target instanceof HTMLInputElement)) return;
+    if (
+      !(
+        target instanceof HTMLInputElement ||
+        target instanceof HTMLSelectElement
+      )
+    )
+      return;
 
     if (!target.name) return;
 
@@ -93,6 +106,11 @@ const CreateClass = () => {
   };
 
   const handleSubmit = () => {
+    // TODOs:
+    // Start time cannot be less then end time.
+    // End time has to be more then or equal to 30 minutes.
+    // Need to infer the duration from start_time and end_time
+
     console.log("form: ", form);
     console.log("optionalFormElements: ", optionalFormElements);
   };
@@ -111,7 +129,7 @@ const CreateClass = () => {
 
         <div className="space-y-4">
           <div className="grid grid-cols-2 gap-x-6 gap-y-4">
-            {fields.map((field) => {
+            {fields.map((field: Field) => {
               const isWide =
                 field === "title" ||
                 field === "description" ||
@@ -128,14 +146,49 @@ const CreateClass = () => {
                   >
                     {labels[field]}
                   </label>
-                  <input
-                    id={field}
-                    type="text"
-                    name={field}
-                    placeholder={`e.g., ${placeholderData[field]}`}
-                    onChange={(e) => handleChange(e)}
-                    className="h-8 w-full rounded-sm border px-4 py-3 text-xs focus:ring focus:ring-blue-500 focus:outline-none"
-                  />
+                  {field === "subject" ? (
+                    <select
+                      id="subject"
+                      name="subject"
+                      value={form.subject}
+                      className={`h-8 w-full rounded-sm border border-black px-4 text-xs focus:ring focus:ring-blue-500 focus:outline-none ${form.subject === "" ? "text-slate-400" : "text-slate-900"}`}
+                      onChange={handleChange}
+                    >
+                      <option value="" disabled>
+                        Select
+                      </option>
+                      <option value="math">Mathematics</option>
+                      <option value="physics">Physics</option>
+                      <option value="biology">Biology</option>
+                      <option value="chemistry">Chemistry</option>
+                      <option value="english">English</option>
+                      <option value="computer-science">Computer Science</option>
+                    </select>
+                  ) : field === "start_time" || field === "end_time" ? (
+                    <div>
+                      <input
+                        id={field}
+                        type="datetime-local"
+                        name={field}
+                        value={form[field]}
+                        placeholder={`e.g., ${placeholderData[field]}`}
+                        onChange={(e) => handleChange(e)}
+                        className="h-8 w-full rounded-sm border px-4 py-3 text-xs placeholder:text-slate-500/60 focus:ring focus:ring-blue-500 focus:outline-none"
+                      />
+                    </div>
+                  ) : (
+                    <div>
+                      <input
+                        id={field}
+                        type="text"
+                        name={field}
+                        value={form[field]}
+                        placeholder={`e.g., ${placeholderData[field]}`}
+                        onChange={(e) => handleChange(e)}
+                        className="h-8 w-full rounded-sm border px-4 py-3 text-xs placeholder:text-slate-500/60 focus:ring focus:ring-blue-500 focus:outline-none"
+                      />
+                    </div>
+                  )}
                 </div>
               );
             })}
@@ -152,7 +205,10 @@ const CreateClass = () => {
 
             {optional && (
               <div>
-                <OptionalElements handleChange={handleChange} />
+                <OptionalElements
+                  optionalElements={optionalFormElements}
+                  handleChange={handleChange}
+                />
               </div>
             )}
           </div>

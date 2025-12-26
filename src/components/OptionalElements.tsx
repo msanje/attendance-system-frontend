@@ -1,15 +1,18 @@
 import { useEffect, useState } from "react";
 import {
   labels,
+  optionalData,
   optionalFields,
-  placeholderData,
   type OptionalField,
 } from "../dummy/placeholders";
+import type { OptionalFormElements } from "./CreateClass";
 
 const OptionalElements = ({
   handleChange,
+  optionalElements,
 }: {
   handleChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
+  optionalElements: OptionalFormElements;
 }) => {
   const [noOfElements, setNoOfElements] = useState<
     Record<OptionalFieldInput, number>
@@ -18,11 +21,6 @@ const OptionalElements = ({
     syllabus: 1,
     references: 1,
   });
-  // const elementKeysRef = useRef<Record<OptionalFieldInput, string[]>>({
-  //   pre_req: [crypto.randomUUID()],
-  //   syllabus: [crypto.randomUUID()],
-  //   references: [crypto.randomUUID()],
-  // });
 
   const [elementKeys, setElementKeys] = useState<
     Record<OptionalFieldInput, string[]>
@@ -58,7 +56,7 @@ const OptionalElements = ({
     <div>
       <div className="space-y-4">
         <div className="grid grid-cols-2 gap-x-6 gap-y-4">
-          {optionalFields.map((field) => {
+          {optionalFields.map((field: OptionalField) => {
             const isWide =
               field === "pre_req" ||
               field === "syllabus" ||
@@ -81,24 +79,19 @@ const OptionalElements = ({
                 field === "references" ? (
                   <div className="flex flex-col gap-2">
                     {Array.from({ length: noOfElements[field] }).map((_, i) => {
-                      // const key = elementKeysRef.current[field][i];
                       const key = elementKeys[field][i];
 
                       if (!key) return null;
 
                       return (
-                        <div
-                          //key={`${field}-${i}`}
-                          // key={elementKeysRef.current[field][i]}
-                          key={key}
-                          className="flex w-full gap-2"
-                        >
+                        <div key={key} className="flex w-full gap-2">
                           <input
                             id={`${field}-${i}`}
                             type="text"
                             name={field}
                             data-index={i}
-                            placeholder={`e.g., ${placeholderData[field]}`}
+                            value={optionalElements[field]}
+                            placeholder={`e.g., ${optionalData[field]}`}
                             onChange={(e) => handleChange(e)}
                             className="h-8 w-full rounded-sm border px-4 py-3 text-xs focus:ring focus:ring-blue-500 focus:outline-none"
                           />
@@ -119,7 +112,8 @@ const OptionalElements = ({
                     id={field}
                     type="text"
                     name={field}
-                    placeholder={`e.g., ${placeholderData[field]}`}
+                    value={optionalElements[field]}
+                    placeholder={`e.g., ${optionalData[field]}`}
                     onChange={(e) => handleChange(e)}
                     className="h-8 w-full rounded-sm border px-4 py-3 text-xs focus:ring focus:ring-blue-500 focus:outline-none"
                   />
