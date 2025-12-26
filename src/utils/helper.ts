@@ -26,3 +26,22 @@ export const getDay = (ms: number) => {
     weekday: "long",
   });
 };
+
+export const getDuration = (startTime: string, endTime: string): string => {
+  const startTimeUnixMs = new Date(startTime).getTime();
+  const endTimeUnixMs = new Date(endTime).getTime();
+
+  const diff = endTimeUnixMs - startTimeUnixMs;
+  console.log("diff: ", diff);
+
+  const minutes = Math.floor(diff / 60000);
+
+  const hours = Math.floor(minutes / 60);
+  const mins = minutes % 60;
+
+  if (hours > 0) {
+    return mins > 0 ? `${hours} Hours ${mins} Minutes` : `${hours} Hours`;
+  }
+
+  return `${mins} Minutes`;
+};

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   fields,
   labels,
@@ -6,6 +6,7 @@ import {
   type Field,
 } from "../dummy/placeholders";
 import OptionalElements from "./OptionalElements";
+import { getDuration } from "../utils/helper";
 
 export type FormElements = {
   class_code: string;
@@ -56,6 +57,18 @@ const CreateClass = () => {
     form.instructor.length > 0 &&
     form.start_time.length > 0 &&
     form.end_time.length > 0;
+  // const duration = Number(form.end_time) - Number(form.start_time);
+  const duration = getDuration(form.start_time, form.end_time);
+
+  useEffect(() => {
+    console.log("start_time: ", form.start_time);
+    console.log("end_time: ", form.end_time);
+
+    console.log("----------");
+
+    console.log("typeof start_time: ", typeof form.start_time);
+    console.log("typeof end_time: ", typeof form.end_time);
+  }, [form]);
 
   const isFormKey = (key: string): key is FormKey => key in form;
   const isOptionalKey = (key: string): key is OptionalKey =>
@@ -192,6 +205,7 @@ const CreateClass = () => {
                 </div>
               );
             })}
+            <span className="text-slate-400">Duration: {duration}</span>
           </div>
 
           <div className="flex w-full flex-col gap-2">
