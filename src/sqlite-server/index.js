@@ -167,6 +167,8 @@ app.get("/me", async (req, res) => {
 // read
 app.get("/api/classes", (req, res) => {
   const classes = db.prepare("SELECT * FROM classes").all();
+  console.log("classes:", classes);
+
   res.json(classes);
 });
 

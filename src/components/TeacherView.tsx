@@ -3,10 +3,9 @@ import { type Class } from "../dummy/classes";
 import { upcomingClasses } from "../dummy/upcomingClasses";
 import ClassCard from "./ClassCard";
 import StartClassCard from "./StartClassCard";
+import { Link } from "react-router";
 
 const TeacherView = () => {
-  const handleSubmit = () => {};
-
   const [classes, setClasses] = useState<Class[] | undefined>(undefined);
 
   useEffect(() => {
@@ -20,6 +19,8 @@ const TeacherView = () => {
 
     const load = async () => {
       const result = await getClasses();
+      console.log("result: ", result);
+
       setClasses(result);
     };
 
@@ -32,13 +33,13 @@ const TeacherView = () => {
         {classes && <ClassCard classes={classes} />}
       </div>
 
-      <button
+      <Link
+        to={"/create"}
         type="button"
-        onClick={handleSubmit}
-        className="h-8 w-28 cursor-pointer self-center rounded-md border-2 bg-gray-400"
+        className="h-8 w-28 cursor-pointer self-center rounded-md border-2 bg-gray-400 text-center"
       >
         Create Class
-      </button>
+      </Link>
 
       <div className="flex flex-col gap-2">
         <h1 className="text-xl">Your Upcoming Classes: </h1>

@@ -4,6 +4,7 @@ import { getDate, getDay, getTime } from "./utils/helper";
 import TeacherView from "./components/TeacherView";
 import StudentView from "./components/StudentView";
 import Loading from "./components/Loading";
+import { useNavigate } from "react-router";
 
 function App() {
   const [token, setToken] = useState<string | null>(null);
@@ -12,6 +13,22 @@ function App() {
   const [date, setDate] = useState<string | null>(null);
   const [time, setTime] = useState<string | null>(null);
   const [day, setDay] = useState<string | null>(null);
+
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    if (token === null) {
+      console.log("There's no TOKEN");
+      console.log("token: ", token);
+
+      navigate("/signup");
+    } else {
+      console.log("TOKEN exists");
+      console.log("token: ", token);
+
+      navigate("/");
+    }
+  }, [token, navigate]);
 
   useEffect(() => {
     const id = setInterval(() => {
@@ -50,6 +67,7 @@ function App() {
 
     const load = async () => {
       const result = await fetchUser();
+      console.log("result: ", result);
 
       setUser(result.user.role);
     };
