@@ -1,6 +1,9 @@
 import express from "express";
 import Database from "better-sqlite3";
+import jwt from "jsonwebtoken";
 import cors from "cors";
+import bcrypt from "bcrypt";
+import "dotenv/config";
 
 const app = express();
 app.use(express.json());
@@ -13,6 +16,9 @@ app.use(
 
 // open (or create) database file
 const db = new Database("dev.sqlite");
+const secret = process.env.SECRET_KEY;
+
+const saltRounds = 10;
 
 // user schema for authentication
 db.prepare(
@@ -112,19 +118,56 @@ app.get("/", (req, res) => {
 });
 
 app.get("/me", async (req, res) => {
-  const { email } = await req.body;
+  const authHeader = req.headers.authorization;
+
+  if (!authHeader) {
+    throw new Error("authHeader required");
+  }
+
+  if (!secret) {
+    throw new Error("SECRET_KEY missing");
+  }
+
+  const token = authHeader.split(" ")[1];
+  let decoded_jwt;
+
+  try {
+    const decoded = jwt.verify(token, secret);
+
+    if (typeof decoded === "string") {
+      throw new Error("Invalid token payload");
+    }
+
+    decoded_jwt = decoded;
+  } catch (error) {
+    return res.status(401).send("Invalid or expired token.");
+  }
+
+  const payload = decoded_jwt;
+
+  if (!payload) {
+    throw new Error("Token expired");
+  }
+
+  const email = payload.email;
+  const exp = payload.exp;
+  const now = Math.floor(Date.now() / 1000);
 
   const user = db
     .prepare("SELECT id, password_hash, role FROM users WHERE email = ?")
     .get(email);
 
-  res.json(user);
+  if (now < exp) {
+    res.json({ user });
+  } else {
+    res.status(403).send("Unauthorized");
+  }
 });
 
 // read
 app.get("/api/classes", (req, res) => {
-  const users = db.prepare("SELECT * FROM classes").all();
-  res.json(users);
+  const classes = db.prepare("SELECT * FROM classes").all();
+  res.json(classes);
 });
 
 // write
@@ -144,23 +187,6 @@ app.post("/api/classes", (req, res) => {
     primary_language,
     difficulty,
   } = req.body;
-
-  console.log(
-    "body: ",
-    class_code,
-    subject,
-    title,
-    description,
-    instructor,
-    start_time,
-    end_time,
-    duration,
-    pre_req,
-    syllabus,
-    reference_links,
-    primary_language,
-    difficulty,
-  );
 
   // TODO: don't post if already exists.
   const result = db
@@ -278,20 +304,8 @@ app.post("/api/signup", async (req, res) => {
     updated_at,
   } = await req.body;
 
-  // TODO: hash password here
-  const password_hash = password;
-
-  console.log(
-    "credentials: ",
-    username,
-    first_name,
-    last_name,
-    email,
-    password_hash,
-    role,
-    created_at,
-    updated_at,
-  );
+  const salt = bcrypt.genSaltSync(saltRounds);
+  const password_hash = bcrypt.hashSync(password, salt);
 
   const result = db
     .prepare(
@@ -308,12 +322,6 @@ app.post("/api/signup", async (req, res) => {
       updated_at,
     );
 
-  // res.status(200).json({
-  //   msg: "User Created successfully",
-  // });
-
-  console.log("result: ", result);
-
   res.json({ id: result.lastInsertRowid });
 });
 
@@ -321,56 +329,38 @@ app.post("/api/login", async (req, res) => {
   const body = await req.body;
   const { email, password, role } = body;
 
-  console.log("email: ", email);
-  console.log("password: ", password);
-
-  // TODO: hash password here
-  const hash_password = password;
-
   const user = db
     .prepare("SELECT id, password_hash, role FROM users WHERE email = ?")
     .get(email);
 
-  if (!user) {
+  if (!user || !user.password_hash) {
     return res.status(401).json({ error: "Invalid credentials" });
   }
 
-  if (user.password_hash !== hash_password) {
-    return res.status(401).json({ error: "Invalid credentials" });
-  }
   if (user.role !== role) {
     return res.status(403).json({ error: "Role mismatch" });
   }
 
-  res.json({ id: user.id, role: user.role });
-});
+  // res.json({ id: user.id, role: user.role });
+  const result = bcrypt.compareSync(password, user.password_hash);
 
-app.post("/class/create", (req, res) => {
-  const {
-    classCode,
-    subject,
-    status,
-    title,
-    description,
-    instructor,
-    noOfStudents,
-    startTime,
-    endTime,
-    duration,
-    preReq,
-    syllabus,
-    references,
-    primaryLanguage,
-    difficulty,
-  } = req.body;
+  if (!secret) {
+    throw new Error("SECRET_KEY missing");
+  }
 
-  const result = db
-    .prepare(
-      "INSERT INTO classes (class_code, subject, status, title, description, instructor, no_of_students, start_time, end_time, duration, pre_req, syllabus, reference_links, primary_language, difficulty) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
-    )
-    .run();
+  const jwt_token = jwt.sign(
+    {
+      exp: Math.floor(Date.now() / 1000) + 60 * 60,
+      email,
+    },
+    secret,
+  );
 
-  res.json({ id: result.lastInsertRowid });
+  if (result) {
+    res.json({ jwt_token });
+  } else {
+    res.status(404).send("User not round");
+  }
 });
 
 app.listen(3000, () => {

@@ -29,9 +29,9 @@ const insertTeacher = db.prepare(`
 
 const insertClass = db.prepare(`	
   INSERT INTO classes (
-    class_code, subject, level, status, title, description, instructor, no_of_students, start_time, end_time, duration, pre_req, syllabus, reference_links, primary_language, difficulty  
+    class_code, subject, status, title, description, instructor, no_of_students, start_time, end_time, duration, pre_req, syllabus, reference_links, primary_language, difficulty  
   )
-  VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)  
+  VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)  
 `);
 
 for (const user of users) {
@@ -81,7 +81,6 @@ for (const cls of classes) {
     // cls.id,
     cls.classCode,
     cls.subject,
-    cls.level,
     cls.status,
     cls.title,
     cls.description,
