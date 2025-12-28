@@ -1,10 +1,12 @@
 const classes = [
   {
+    id: "YKh+05ZkDOF2mA0EFEDHPg==",
     classCode: "CL001A9X",
     subject: "Physics",
     status: "active",
     title: "PHYSICS 101",
     description: "Motion for Mortals",
+    createdBy: "zRTbaMCLg1uf9DzLfskoYQ==",
     instructor: "A. Raman",
     noOfStudents: 42,
     startTime: 1766454160864,
@@ -31,11 +33,13 @@ const classes = [
   },
 
   {
+    id: "T1JGl9L/1l6lTEH9qT2PPA==",
     classCode: "CL002B8Y",
     subject: "Mathematics",
     status: "active",
     title: "ALGEBRA 101",
     description: "Foundations of Algebra",
+    createdBy: "aB3xYz9mKl2pQrS7tUvWxZ==",
     instructor: "S. Iyer",
     noOfStudents: 58,
     startTime: 1766554160864,
@@ -62,11 +66,13 @@ const classes = [
   },
 
   {
+    id: "JBCBnyxb2hAEwphz6RktVQ==",
     classCode: "CL003C7Z",
     subject: "Computer Science",
     status: "draft",
     title: "CS 101",
     description: "Thinking Like a Computer",
+    createdBy: "cD4eF5gH6iJ7kL8mN9oP0q==",
     instructor: "R. Mehta",
     noOfStudents: null,
     startTime: 1766654160864,
@@ -93,11 +99,13 @@ const classes = [
   },
 
   {
+    id: "S6Hm7NrwYeRJAiacYUGwfg==",
     classCode: "CL004D6K",
     subject: "Chemistry",
     status: "active",
     title: "CHEMISTRY 101",
     description: "Matter and Its Behavior",
+    createdBy: "eF6gH7iJ8kL9mN0oP1qR2s==",
     instructor: "P. Kulkarni",
     noOfStudents: 36,
     startTime: 1766754160864,
@@ -124,11 +132,13 @@ const classes = [
   },
 
   {
+    id: "HusuhUeHWAND11LdtDG2fg==",
     classCode: "CL005E5M",
     subject: "Biology",
     status: "active",
     title: "BIOLOGY 101",
     description: "Life at Its Simplest",
+    createdBy: "gH8iJ9kL0mN1oP2qR3sT4u==",
     instructor: "N. Sharma",
     noOfStudents: 40,
     startTime: 1766854160864,
@@ -155,12 +165,14 @@ const classes = [
   },
 
   {
+    id: "HeaepvAsm0TjfNWW2VyW4g==",
     classCode: "CL006F4Q",
     subject: "History",
 
     status: "archived",
     title: "WORLD HISTORY 101",
     description: "Early Civilizations",
+    createdBy: "iJ0kL1mN2oP3qR4sT5uV6w==",
     instructor: "D. Banerjee",
     noOfStudents: 28,
     startTime: 1766954160864,
@@ -187,12 +199,14 @@ const classes = [
   },
 
   {
+    id: "H279G3Jua/beocW+8jHLmg==",
     classCode: "CL007G3R",
     subject: "Economics",
 
     status: "active",
     title: "ECONOMICS 101",
     description: "How Markets Work",
+    createdBy: "kL2mN3oP4qR5sT6uV7wX8y==",
     instructor: "K. Desai",
     noOfStudents: 50,
     startTime: 1767054160864,
@@ -219,12 +233,14 @@ const classes = [
   },
 
   {
+    id: "IpKv5TtNxxlbea15ZlZfXw==",
     classCode: "CL008H2S",
     subject: "Philosophy",
 
     status: "draft",
     title: "PHILOSOPHY 101",
     description: "Learning How to Think",
+    createdBy: "mN4oP5qR6sT7uV8wX9yZ0a==",
     instructor: "V. Rao",
     noOfStudents: null,
     startTime: 1767154160864,
@@ -251,12 +267,14 @@ const classes = [
   },
 
   {
+    id: "gy76jDbywhofj1r9FyZtqg==",
     classCode: "CL009J1T",
     subject: "Statistics",
 
     status: "active",
     title: "STATISTICS 101",
     description: "Understanding Data",
+    createdBy: "oP6qR7sT8uV9wX0yZ1aB2c==",
     instructor: "M. Gupta",
     noOfStudents: 46,
     startTime: 1767254160864,
@@ -283,12 +301,14 @@ const classes = [
   },
 
   {
+    id: "9MZaE9tXWDyORGTwkAGIQQ==",
     classCode: "CL010K0U",
     subject: "Programming",
 
     status: "active",
     title: "PROGRAMMING 101",
     description: "From Zero to Code",
+    createdBy: "qR8sT9uV0wX1yZ2aB3cD4e==",
     instructor: "R. Nair",
     noOfStudents: 65,
     startTime: 1767354160864,

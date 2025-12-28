@@ -8,34 +8,35 @@ const db = new Database("dev.sqlite");
 
 const insertUser = db.prepare(`
   INSERT INTO users (
-    username, first_name, last_name, email, password_hash, role, created_at, updated_at 
+    id, username, first_name, last_name, email, password_hash, role, created_at, updated_at 
   )
-  VALUES (?, ?, ?, ?, ?, ?, ?, ?)  
+  VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)  
 `);
 
 const insertStudent = db.prepare(`
   INSERT INTO students (
-    name, age, primary_language, bio, email, created_at, updated_at, is_active
+    id, name, age, primary_language, bio, email, created_at, updated_at, is_active
   )
-  VALUES (?, ?, ?, ?, ?, ?, ?, ?)  
+  VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)  
 `);
 
 const insertTeacher = db.prepare(`
   INSERT INTO teachers (
-    name, bio, email, expertise, rating, is_active, created_at, updated_at, external_links, experience_years 
+    id, name, bio, email, expertise, rating, is_active, created_at, updated_at, external_links, experience_years 
   )
-  VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)  
+  VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)  
 `);
 
 const insertClass = db.prepare(`	
   INSERT INTO classes (
-    class_code, subject, status, title, description, instructor, no_of_students, start_time, end_time, duration, pre_req, syllabus, reference_links, primary_language, difficulty  
+    id, class_code, subject, status, title, description, created_by, instructor, no_of_students, start_time, end_time, duration, pre_req, syllabus, reference_links, primary_language, difficulty  
   )
-  VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)  
+  VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)  
 `);
 
 for (const user of users) {
   insertUser.run(
+    user.id,
     user.username,
     user.first_name,
     user.last_name,
@@ -49,6 +50,7 @@ for (const user of users) {
 
 for (const student of students) {
   insertStudent.run(
+    student.id,
     student.name,
     student.profile.age,
     student.profile.primaryLanguage,
@@ -62,7 +64,7 @@ for (const student of students) {
 
 for (const teacher of teachers) {
   insertTeacher.run(
-    // teacher.id,
+    teacher.id,
     teacher.name,
     teacher.bio,
     teacher.email,
@@ -78,12 +80,13 @@ for (const teacher of teachers) {
 
 for (const cls of classes) {
   insertClass.run(
-    // cls.id,
+    cls.id,
     cls.classCode,
     cls.subject,
     cls.status,
     cls.title,
     cls.description,
+    cls.createdBy,
     cls.instructor,
     cls.noOfStudents,
     cls.startTime,

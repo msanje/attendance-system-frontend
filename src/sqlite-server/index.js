@@ -24,7 +24,7 @@ const saltRounds = 10;
 db.prepare(
   `
   CREATE TABLE IF NOT EXISTS users (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    id TEXT PRIMARY KEY,
 
     username TEXT NOT NULL UNIQUE,
     first_name TEXT NOT NULL,
@@ -45,7 +45,7 @@ db.prepare(
 db.prepare(
   `
   CREATE TABLE IF NOT EXISTS students (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    id TEXT PRIMARY KEY,
     name TEXT NOT NULL,
 
     age INTEGER,
@@ -53,12 +53,16 @@ db.prepare(
 
     email TEXT NOT NULL UNIQUE,
 
+    active_class TEXT, 
+
     bio TEXT,
 
     created_at INTEGER NOT NULL,
     updated_at INTEGER NOT NULL,
     
-    is_active INTEGER NOT NULL DEFAULT 1
+    is_active INTEGER NOT NULL DEFAULT 1,
+
+    FOREIGN KEY (active_class) REFERENCES classes(id)
   )
 `,
 ).run();
@@ -66,13 +70,15 @@ db.prepare(
 db.prepare(
   `
 CREATE TABLE IF NOT EXISTS teachers (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    id TEXT PRIMARY KEY,
     name TEXT NOT NULL,
     bio TEXT,
     expertise TEXT,
     rating TEXT,
 
     email TEXT NOT NULL UNIQUE,
+
+    active_classes TEXT,
 
     is_active INTEGER NOT NULL DEFAULT 1,
 
@@ -88,7 +94,7 @@ CREATE TABLE IF NOT EXISTS teachers (
 db.prepare(
   `
   CREATE TABLE IF NOT EXISTS classes (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    id TEXT PRIMARY KEY,
 
     class_code TEXT NOT NULL UNIQUE,
     subject TEXT NOT NULL,
@@ -96,6 +102,8 @@ db.prepare(
     status TEXT NOT NULL DEFAULT 'active',
     title TEXT NOT NULL,
     description TEXT NOT NULL,
+
+    created_by TEXT NOT NULL,
 
     instructor TEXT NOT NULL,
     no_of_students NUMBER,
@@ -108,7 +116,9 @@ db.prepare(
     syllabus TEXT,
     reference_links TEXT,
     primary_language TEXT,
-    difficulty TEXT
+    difficulty TEXT,
+
+    FOREIGN KEY (created_by) REFERENCES teachers(id)
   )
 `,
 ).run();
@@ -179,6 +189,7 @@ app.post("/api/classes", (req, res) => {
     subject,
     title,
     description,
+    created_by,
     instructor,
     start_time,
     end_time,
@@ -193,13 +204,14 @@ app.post("/api/classes", (req, res) => {
   // TODO: don't post if already exists.
   const result = db
     .prepare(
-      "INSERT INTO classes(class_code, subject, title, description, instructor, start_time, end_time, duration, pre_req, syllabus, reference_links, primary_language, difficulty) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+      "INSERT INTO classes(class_code, subject, title, description, created_by, instructor, start_time, end_time, duration, pre_req, syllabus, reference_links, primary_language, difficulty) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
     )
     .run(
       class_code,
       subject,
       title,
       description,
+      created_by,
       instructor,
       start_time,
       end_time,
