@@ -18,7 +18,6 @@ export type Reference = {
 export type Class = {
   id: string;
   subject: string;
-  level: number;
   status: ClassStatus;
   title: string;
   description: string;
@@ -38,7 +37,6 @@ export const upcomingClasses: Class[] = [
   {
     id: "CL002B1Y",
     subject: "Mathematics",
-    level: 101,
     status: "active",
     title: "MATHEMATICS 101",
     description: "Numbers Without Fear",
@@ -70,7 +68,6 @@ export const upcomingClasses: Class[] = [
   {
     id: "CL003C2Z",
     subject: "Chemistry",
-    level: 101,
     status: "active",
     title: "CHEMISTRY 101",
     description: "Matter Made Simple",
@@ -102,7 +99,6 @@ export const upcomingClasses: Class[] = [
   {
     id: "CL004D3W",
     subject: "Computer Science",
-    level: 101,
     status: "active",
     title: "CS 101",
     description: "Thinking Like a Computer",
@@ -134,7 +130,6 @@ export const upcomingClasses: Class[] = [
   {
     id: "CL005E4V",
     subject: "Biology",
-    level: 101,
     status: "active",
     title: "BIOLOGY 101",
     description: "Life Explained",
@@ -166,7 +161,6 @@ export const upcomingClasses: Class[] = [
   {
     id: "CL006F5U",
     subject: "Physics",
-    level: 102,
     status: "active",
     title: "PHYSICS 102",
     description: "Forces Around Us",

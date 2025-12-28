@@ -18,7 +18,6 @@ export type Reference = {
 export type Class = {
   id: string;
   subject: string;
-  level: number;
   status: ClassStatus;
   title: string;
   description: string;
@@ -38,7 +37,6 @@ export const classes: Class[] = [
   {
     id: "CL001A9X",
     subject: "Physics",
-    level: 101,
     status: "active",
     title: "PHYSICS 101",
     description: "Motion for Mortals",
@@ -70,7 +68,6 @@ export const classes: Class[] = [
   {
     id: "CL002B8Y",
     subject: "Mathematics",
-    level: 101,
     status: "active",
     title: "ALGEBRA 101",
     description: "Foundations of Algebra",
@@ -102,7 +99,6 @@ export const classes: Class[] = [
   {
     id: "CL003C7Z",
     subject: "Computer Science",
-    level: 101,
     status: "draft",
     title: "CS 101",
     description: "Thinking Like a Computer",
@@ -134,7 +130,6 @@ export const classes: Class[] = [
   {
     id: "CL004D6K",
     subject: "Chemistry",
-    level: 101,
     status: "active",
     title: "CHEMISTRY 101",
     description: "Matter and Its Behavior",
@@ -166,7 +161,6 @@ export const classes: Class[] = [
   {
     id: "CL005E5M",
     subject: "Biology",
-    level: 101,
     status: "active",
     title: "BIOLOGY 101",
     description: "Life at Its Simplest",
@@ -198,7 +192,6 @@ export const classes: Class[] = [
   {
     id: "CL006F4Q",
     subject: "History",
-    level: 101,
     status: "archived",
     title: "WORLD HISTORY 101",
     description: "Early Civilizations",
@@ -230,7 +223,6 @@ export const classes: Class[] = [
   {
     id: "CL007G3R",
     subject: "Economics",
-    level: 101,
     status: "active",
     title: "ECONOMICS 101",
     description: "How Markets Work",
@@ -262,7 +254,6 @@ export const classes: Class[] = [
   {
     id: "CL008H2S",
     subject: "Philosophy",
-    level: 101,
     status: "draft",
     title: "PHILOSOPHY 101",
     description: "Learning How to Think",
@@ -294,7 +285,6 @@ export const classes: Class[] = [
   {
     id: "CL009J1T",
     subject: "Statistics",
-    level: 101,
     status: "active",
     title: "STATISTICS 101",
     description: "Understanding Data",
@@ -326,7 +316,6 @@ export const classes: Class[] = [
   {
     id: "CL010K0U",
     subject: "Programming",
-    level: 101,
     status: "active",
     title: "PROGRAMMING 101",
     description: "From Zero to Code",
