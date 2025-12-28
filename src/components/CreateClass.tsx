@@ -32,7 +32,7 @@ type OptionalKey = keyof OptionalFormElements;
 const CreateClass = () => {
   const [optional, setOptional] = useState<boolean>(false);
   const [form, setForm] = useState<FormElements>({
-    class_code: "CLS-001",
+    class_code: "",
     subject: "",
     title: "",
     description: "",

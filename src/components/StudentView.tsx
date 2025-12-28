@@ -2,7 +2,7 @@ import JoinClass from "./JoinClass";
 
 const StudentView = () => {
   return (
-    <div>
+    <div className="flex h-screen w-full items-center justify-center">
       <JoinClass />
     </div>
   );

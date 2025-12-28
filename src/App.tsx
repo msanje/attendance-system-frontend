@@ -2,31 +2,16 @@ import { useEffect, useState } from "react";
 import "./App.css";
 import { getDate, getDay, getTime } from "./utils/helper";
 import TeacherView from "./components/TeacherView";
+import StudentView from "./components/StudentView";
+import Loading from "./components/Loading";
 
 function App() {
-  // TODO: get token from local storage
-  const token = "adsjfl;ka";
+  const [token, setToken] = useState<string | null>(null);
+  const [user, setUser] = useState<"student" | "teacher" | null>(null);
+
   const [date, setDate] = useState<string | null>(null);
   const [time, setTime] = useState<string | null>(null);
   const [day, setDay] = useState<string | null>(null);
-
-  const fetchUser = async () => {
-    const res = await fetch("http://localhost:3000/me", {
-      method: "GET",
-      headers: {
-        Authorization: `Bearer ${token}`,
-        "Content-Type": "application/json",
-      },
-    });
-
-    if (!res.ok) {
-      throw new Error("Unauthorized");
-    }
-
-    const data = await res.json();
-
-    return data;
-  };
 
   useEffect(() => {
     const id = setInterval(() => {
@@ -45,9 +30,47 @@ function App() {
   }, []);
 
   useEffect(() => {
-    const load = async () => {
-      await fetchUser();
+    const fetchUser = async () => {
+      const res = await fetch("http://localhost:3000/me", {
+        method: "GET",
+        headers: {
+          Authorization: `Bearer ${token}`,
+          "Content-Type": "application/json",
+        },
+      });
+
+      if (!res.ok) {
+        throw new Error("Unauthorized");
+      }
+
+      const data = await res.json();
+
+      return data;
     };
+
+    const load = async () => {
+      const result = await fetchUser();
+
+      setUser(result.user.role);
+    };
+
+    if (token !== null) {
+      load();
+    }
+  }, [token]);
+
+  useEffect(() => {
+    const getToken = () => {
+      const result = localStorage.getItem("attendance_token");
+
+      return result;
+    };
+
+    const load = async () => {
+      const result = getToken();
+      setToken(result);
+    };
+
     load();
   }, []);
 
@@ -61,7 +84,7 @@ function App() {
           <span>{day}</span>
         </div>
         <h1 className="absolute left-1/2 -translate-x-1/2 text-xl">
-          You are logged in as: STUDENT
+          You are logged in as: {user === "student" ? "Student" : "Teacher"}
         </h1>
         <button
           type="button"
@@ -70,7 +93,23 @@ function App() {
           P
         </button>
       </div>
-      <TeacherView />
+      {user === "student" ? (
+        <div className="w-full bg-red-400 text-center">
+          <h1>Welcome, Student.</h1>
+        </div>
+      ) : (
+        <div className="w-full bg-red-400 text-center">
+          <h1>Welcome, Teacher.</h1>
+        </div>
+      )}
+
+      {user === null ? (
+        <Loading />
+      ) : user === "student" ? (
+        <StudentView />
+      ) : (
+        <TeacherView />
+      )}
     </div>
   );
 }
