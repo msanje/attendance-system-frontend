@@ -48,6 +48,8 @@ db.prepare(
     id TEXT PRIMARY KEY,
     name TEXT NOT NULL,
 
+    user_id TEXT UNIQUE,
+
     age INTEGER,
     primary_language TEXT,
 
@@ -62,19 +64,22 @@ db.prepare(
     
     is_active INTEGER NOT NULL DEFAULT 1,
 
-    FOREIGN KEY (active_class) REFERENCES classes(id)
+    FOREIGN KEY (active_class) REFERENCES classes(id),
+    FOREIGN KEY (user_id) REFERENCES users(id)
   )
 `,
 ).run();
 
 db.prepare(
-  `
+  `		
 CREATE TABLE IF NOT EXISTS teachers (
     id TEXT PRIMARY KEY,
     name TEXT NOT NULL,
     bio TEXT,
     expertise TEXT,
     rating TEXT,
+
+    user_id TEXT UNIQUE,
 
     email TEXT NOT NULL UNIQUE,
 
@@ -86,7 +91,9 @@ CREATE TABLE IF NOT EXISTS teachers (
     updated_at NUMBER,
 
     external_links TEXT,
-    experience_years NUMBER
+    experience_years NUMBER,
+
+    FOREIGN KEY (user_id) REFERENCES users(id)
   )
 `,
 ).run();
@@ -118,7 +125,7 @@ db.prepare(
     primary_language TEXT,
     difficulty TEXT,
 
-    FOREIGN KEY (created_by) REFERENCES teachers(id)
+    FOREIGN KEY (created_by) REFERENCES users(id)
   )
 `,
 ).run();
@@ -185,6 +192,7 @@ app.get("/api/classes", (req, res) => {
 // write
 app.post("/api/classes", (req, res) => {
   const {
+    id,
     class_code,
     subject,
     title,
@@ -204,9 +212,10 @@ app.post("/api/classes", (req, res) => {
   // TODO: don't post if already exists.
   const result = db
     .prepare(
-      "INSERT INTO classes(class_code, subject, title, description, created_by, instructor, start_time, end_time, duration, pre_req, syllabus, reference_links, primary_language, difficulty) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+      "INSERT INTO classes(id, class_code, subject, title, description, created_by, instructor, start_time, end_time, duration, pre_req, syllabus, reference_links, primary_language, difficulty) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
     )
     .run(
+      id,
       class_code,
       subject,
       title,
@@ -318,8 +327,8 @@ app.post("/api/signup", async (req, res) => {
     updated_at,
   } = await req.body;
 
-  const salt = bcrypt.genSaltSync(saltRounds);
-  const password_hash = bcrypt.hashSync(password, salt);
+  // const salt = bcrypt.genSaltSync(saltRounds);
+  // const password_hash = bcrypt.hashSync(password, salt);
 
   const result = db
     .prepare(
@@ -330,7 +339,8 @@ app.post("/api/signup", async (req, res) => {
       first_name,
       last_name,
       email,
-      password_hash,
+      // password_hash,
+      password,
       role,
       created_at,
       updated_at,
@@ -351,12 +361,17 @@ app.post("/api/login", async (req, res) => {
     return res.status(401).json({ error: "Invalid credentials" });
   }
 
+  // TODO: remove this and do password_hashing
+  if (user.password_hash !== password) {
+    return res.status(403).json({ error: "Password mismatch" });
+  }
+
   if (user.role !== role) {
     return res.status(403).json({ error: "Role mismatch" });
   }
 
   // res.json({ id: user.id, role: user.role });
-  const result = bcrypt.compareSync(password, user.password_hash);
+  // const result = bcrypt.compareSync(password, user.password_hash);
 
   if (!secret) {
     throw new Error("SECRET_KEY missing");
@@ -370,7 +385,13 @@ app.post("/api/login", async (req, res) => {
     secret,
   );
 
-  if (result) {
+  // if (result) {
+  //   res.json({ jwt_token });
+  // } else {
+  //   res.status(404).send("User not round");
+  // }
+
+  if (user) {
     res.json({ jwt_token });
   } else {
     res.status(404).send("User not round");
