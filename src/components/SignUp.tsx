@@ -1,7 +1,7 @@
 import { useState } from "react";
-import { UserSchema } from "../../zodTypes/types";
-import * as z from "zod";
 import { useNavigate } from "react-router";
+import * as z from "zod";
+import { UserSchema } from "../../zodTypes/types";
 
 const Signup = () => {
   const [signupAs, setSignupAs] = useState<"student" | "teacher">("student");
@@ -36,6 +36,7 @@ const Signup = () => {
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
+        id: crypto.randomUUID(),
         username: form.username,
         first_name: form.first_name,
         last_name: form.last_name,

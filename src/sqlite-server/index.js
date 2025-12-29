@@ -1,9 +1,8 @@
-import express from "express";
 import Database from "better-sqlite3";
-import jwt from "jsonwebtoken";
 import cors from "cors";
-import bcrypt from "bcrypt";
 import "dotenv/config";
+import express from "express";
+import jwt from "jsonwebtoken";
 
 const app = express();
 app.use(express.json());
@@ -174,6 +173,9 @@ app.get("/me", async (req, res) => {
     .prepare("SELECT id, password_hash, role FROM users WHERE email = ?")
     .get(email);
 
+  console.log("user: ", user);
+  console.log("user.id: ", user.id);
+
   if (now < exp) {
     res.json({ user });
   } else {
@@ -317,6 +319,7 @@ app.post("/api/teachers", (req, res) => {
 
 app.post("/api/signup", async (req, res) => {
   const {
+    id,
     username,
     first_name,
     last_name,
@@ -332,9 +335,10 @@ app.post("/api/signup", async (req, res) => {
 
   const result = db
     .prepare(
-      "INSERT INTO users(username, first_name, last_name, email, password_hash, role, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+      "INSERT INTO users(id, username, first_name, last_name, email, password_hash, role, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
     )
     .run(
+      id,
       username,
       first_name,
       last_name,

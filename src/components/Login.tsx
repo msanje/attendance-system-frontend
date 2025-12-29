@@ -1,7 +1,7 @@
 import { useState } from "react";
-import { UserSchema } from "../../zodTypes/types";
-import z from "zod";
 import { useNavigate } from "react-router";
+import z from "zod";
+import { UserSchema } from "../../zodTypes/types";
 
 const Login = () => {
   const [loginAs, setLoginAs] = useState<"student" | "teacher">("student");
@@ -10,6 +10,8 @@ const Login = () => {
     password: "",
   });
   const navigate = useNavigate();
+  // TODO:
+  // const { login } = useAuth();
 
   const handleChange = (e: React.FormEvent<HTMLFormElement>) => {
     const target = e.target;

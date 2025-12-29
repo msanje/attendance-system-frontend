@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { getDate, getDay, getTime } from "../../utils/helper";
+import { getDate, getDay, getTime } from "../utils/helper";
 
 const Clock = () => {
   const [date, setDate] = useState<string | null>(null);
