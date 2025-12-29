@@ -1,13 +1,16 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router";
 import { type Class } from "../dummy/classes";
 import { upcomingClasses } from "../dummy/upcomingClasses";
 import ClassCard from "./ClassCard";
 import StartClassCard from "./StartClassCard";
-import { Link } from "react-router";
 
 const TeacherView = () => {
   const [classes, setClasses] = useState<Class[] | undefined>(undefined);
 
+  // TODO: If student is logged in. This page should not be accessible.
+  // TODO: Fetch classes for the specific teacher. Only their classes should be available.
+  // TODO: Under an option they can browse all the classes active/archived.
   useEffect(() => {
     const getClasses = async () => {
       const res = await fetch("http://localhost:3000/api/classes");
@@ -19,7 +22,6 @@ const TeacherView = () => {
 
     const load = async () => {
       const result = await getClasses();
-      console.log("result: ", result);
 
       setClasses(result);
     };

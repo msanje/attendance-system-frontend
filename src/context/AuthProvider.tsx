@@ -30,21 +30,25 @@ const AuthProvider = ({ children }: AuthProviderProps) => {
       return result;
     };
 
+    const storedToken = getToken();
+    if (!storedToken) {
+      setLoading(false);
+
+      return;
+    }
+
+    setToken(storedToken);
+  }, []);
+
+  useEffect(() => {
+    if (!token) return;
+
     const load = async () => {
-      const storedToken = getToken();
-      if (!storedToken) {
-        setLoading(false);
-
-        return;
-      }
-
-      setToken(storedToken);
-
       try {
         const res = await fetch("http://localhost:3000/me", {
           method: "GET",
           headers: {
-            Authorization: `Bearer ${storedToken}`,
+            Authorization: `Bearer ${token}`,
             "Content-Type": "application/json",
           },
         });
@@ -66,7 +70,7 @@ const AuthProvider = ({ children }: AuthProviderProps) => {
     };
 
     load();
-  }, []);
+  }, [token]);
 
   return (
     <AuthContext.Provider

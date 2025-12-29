@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router";
 import z from "zod";
 import { UserSchema } from "../../zodTypes/types";
+import { useAuth } from "../context/useAuth";
 
 const Login = () => {
   const [loginAs, setLoginAs] = useState<"student" | "teacher">("student");
@@ -11,7 +12,7 @@ const Login = () => {
   });
   const navigate = useNavigate();
   // TODO:
-  // const { login } = useAuth();
+  const { login } = useAuth();
 
   const handleChange = (e: React.FormEvent<HTMLFormElement>) => {
     const target = e.target;
@@ -47,8 +48,6 @@ const Login = () => {
 
     const data = await res.json();
 
-    console.log("data: ", data);
-
     return data;
   };
 
@@ -72,10 +71,7 @@ const Login = () => {
     try {
       const result = await Login();
 
-      console.log("result: ", result);
-      console.log("result.token: ", result.jwt_token);
-
-      localStorage.setItem("attendance_token", result.jwt_token);
+      login(result.jwt_token);
 
       setForm({
         email: "",

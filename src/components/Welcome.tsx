@@ -4,16 +4,13 @@ const Welcome = () => {
   const { user } = useAuth();
 
   return (
-    <div>
-      {user?.role === "student" ? (
-        <div className="w-full bg-red-400 text-center">
-          <h1>Welcome, Student.</h1>
-        </div>
-      ) : (
-        <div className="w-full bg-red-400 text-center">
-          <h1>Welcome, Teacher.</h1>
-        </div>
-      )}
+    <div className="flex items-center px-4 py-2">
+      <h1 className="text-xl text-neutral-600">
+        Welcome,
+        <span className="ml-1 font-semibold text-neutral-900">
+          {user?.role === "student" ? "Student" : "Teacher"}
+        </span>
+      </h1>
     </div>
   );
 };

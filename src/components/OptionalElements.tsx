@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import {
   labels,
   optionalData,
@@ -29,12 +29,6 @@ const OptionalElements = ({
     syllabus: [crypto.randomUUID()],
     references: [crypto.randomUUID()],
   });
-
-  useEffect(() => {
-    console.log("elementKeys: ", elementKeys);
-
-    console.log("noOfElements: ", noOfElements);
-  }, [elementKeys, noOfElements]);
 
   type OptionalFieldInput = Exclude<
     OptionalField,

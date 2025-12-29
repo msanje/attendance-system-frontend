@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useAuth } from "../context/useAuth";
 import {
   type Field,
@@ -112,10 +112,6 @@ const CreateClass = () => {
       }
     }
   };
-
-  useEffect(() => {
-    console.log("form: ", form);
-  }, [form]);
 
   // TODO: verify whether we have to handle this any differently
   if (!user) {

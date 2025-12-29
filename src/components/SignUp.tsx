@@ -48,8 +48,6 @@ const Signup = () => {
       }),
     });
 
-    console.log("res: ", res);
-
     return res;
   };
 
@@ -73,8 +71,6 @@ const Signup = () => {
     if (form.password !== form.confirmPassword) {
       alert("Password doesn't match. Retry.");
     }
-
-    console.log(form);
 
     try {
       const res = await Signup();
