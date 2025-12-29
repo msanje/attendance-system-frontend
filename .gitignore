@@ -12,9 +12,10 @@ dist
 dist-ssr
 *.local
 .env
+src/sqlite-server/dev.sqlite
 dev.sqlite
 .csv
-.sqlite
+*.sqlite
 
 # Editor directories and files
 .vscode/*
