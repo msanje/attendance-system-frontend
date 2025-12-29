@@ -1,12 +1,13 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useAuth } from "../context/useAuth";
 import {
+  type Field,
   fields,
   labels,
   placeholderData,
-  type Field,
 } from "../dummy/placeholders";
-import OptionalElements from "./OptionalElements";
 import { getDuration } from "../utils/helper";
+import OptionalElements from "./OptionalElements";
 
 export type FormElements = {
   class_code: string;
@@ -30,6 +31,7 @@ type FormKey = keyof FormElements;
 type OptionalKey = keyof OptionalFormElements;
 
 const CreateClass = () => {
+  const { user } = useAuth();
   const [optional, setOptional] = useState<boolean>(false);
   const [form, setForm] = useState<FormElements>({
     class_code: "",
@@ -46,7 +48,7 @@ const CreateClass = () => {
       syllabus: [],
       reference_links: [],
       primary_language: "English",
-      difficulty: "",
+      difficulty: "easy",
     });
   const required =
     form.class_code.length > 0 &&
@@ -111,10 +113,26 @@ const CreateClass = () => {
     }
   };
 
+  useEffect(() => {
+    console.log("form: ", form);
+  }, [form]);
+
+  // TODO: verify whether we have to handle this any differently
+  if (!user) {
+    return null;
+  }
+
+  // TODO: verify whether we need some kind of type support on the body here
   const handleSubmit = async () => {
     const res = await fetch("http://localhost:3000/api/classes", {
       method: "POST",
-      body: JSON.stringify({ ...form, duration, ...optionalFormElements }),
+      body: JSON.stringify({
+        id: crypto.randomUUID(),
+        ...form,
+        duration,
+        created_by: user.id,
+        ...optionalFormElements,
+      }),
       headers: {
         "Content-Type": "application/json",
       },

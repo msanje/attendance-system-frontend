@@ -1,5 +1,5 @@
 import { type ReactNode, useEffect, useState } from "react";
-import { AuthContext, type UserRole } from "./AuthContext";
+import { AuthContext, type User } from "./AuthContext";
 
 type AuthProviderProps = {
   children: ReactNode;
@@ -7,7 +7,7 @@ type AuthProviderProps = {
 
 const AuthProvider = ({ children }: AuthProviderProps) => {
   const [token, setToken] = useState<string | null>(null);
-  const [user, setUser] = useState<UserRole>(null);
+  const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
 
   const login = (newToken: string) => {
@@ -54,9 +54,8 @@ const AuthProvider = ({ children }: AuthProviderProps) => {
         }
 
         const data = await res.json();
-        console.log("data from AuthProvider: ", data);
 
-        setUser(data.user.role);
+        setUser(data.user);
       } catch {
         localStorage.removeItem("attendance_token");
         setToken(null);

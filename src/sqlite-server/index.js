@@ -114,8 +114,8 @@ db.prepare(
     instructor TEXT NOT NULL,
     no_of_students NUMBER,
 
-    start_time NUMBER NOT NULL,
-    end_time NUMBER NOT NULL,
+    start_time TEXT NOT NULL,
+    end_time TEXT NOT NULL,
 
     duration TEXT NOT NULL,
     pre_req TEXT,
@@ -169,12 +169,13 @@ app.get("/me", async (req, res) => {
   const exp = payload.exp;
   const now = Math.floor(Date.now() / 1000);
 
-  const user = db
-    .prepare("SELECT id, password_hash, role FROM users WHERE email = ?")
-    .get(email);
+  // const user = db
+  //   .prepare("SELECT id, password_hash, role FROM users WHERE email = ?")
+  //   .get(email);
 
-  console.log("user: ", user);
-  console.log("user.id: ", user.id);
+  const user = db
+    .prepare("SELECT id, role FROM users WHERE email = ?")
+    .get(email);
 
   if (now < exp) {
     res.json({ user });
@@ -186,7 +187,6 @@ app.get("/me", async (req, res) => {
 // read
 app.get("/api/classes", (req, res) => {
   const classes = db.prepare("SELECT * FROM classes").all();
-  console.log("classes:", classes);
 
   res.json(classes);
 });
@@ -212,29 +212,27 @@ app.post("/api/classes", (req, res) => {
   } = req.body;
 
   // TODO: don't post if already exists.
-  const result = db
-    .prepare(
-      "INSERT INTO classes(id, class_code, subject, title, description, created_by, instructor, start_time, end_time, duration, pre_req, syllabus, reference_links, primary_language, difficulty) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
-    )
-    .run(
-      id,
-      class_code,
-      subject,
-      title,
-      description,
-      created_by,
-      instructor,
-      start_time,
-      end_time,
-      duration,
-      JSON.stringify(pre_req),
-      JSON.stringify(syllabus),
-      JSON.stringify(reference_links),
-      primary_language,
-      difficulty,
-    );
+  db.prepare(
+    "INSERT INTO classes(id, class_code, subject, title, description, created_by, instructor, start_time, end_time, duration, pre_req, syllabus, reference_links, primary_language, difficulty) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+  ).run(
+    id,
+    class_code,
+    subject,
+    title,
+    description,
+    created_by,
+    instructor,
+    start_time,
+    end_time,
+    duration,
+    JSON.stringify(pre_req),
+    JSON.stringify(syllabus),
+    JSON.stringify(reference_links),
+    primary_language,
+    difficulty,
+  );
 
-  res.json({ id: result.lastInsertRowid });
+  res.json({ id });
 });
 
 // read

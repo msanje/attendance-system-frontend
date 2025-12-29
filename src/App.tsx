@@ -35,7 +35,7 @@ function App() {
       </div>
       <Welcome />
 
-      {user === "student" ? <StudentView /> : <TeacherView />}
+      {user?.role === "student" ? <StudentView /> : <TeacherView />}
 
       <button type="button" onClick={() => logout()}>
         Logout

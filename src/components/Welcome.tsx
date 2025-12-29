@@ -1,10 +1,11 @@
+import { useAuth } from "../context/useAuth";
+
 const Welcome = () => {
-  // TODO: get the user from Context Provider
-  const user = "student";
+  const { user } = useAuth();
 
   return (
     <div>
-      {user === "student" ? (
+      {user?.role === "student" ? (
         <div className="w-full bg-red-400 text-center">
           <h1>Welcome, Student.</h1>
         </div>
