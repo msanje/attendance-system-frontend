@@ -113,12 +113,10 @@ const CreateClass = () => {
     }
   };
 
-  // TODO: verify whether we have to handle this any differently
   if (!user) {
     return null;
   }
 
-  // TODO: verify whether we need some kind of type support on the body here
   const handleSubmit = async () => {
     const res = await fetch("http://localhost:3000/api/classes", {
       method: "POST",
@@ -138,68 +136,73 @@ const CreateClass = () => {
   };
 
   return (
-    <div className="flex h-screen w-full justify-center">
-      <div className="mt-20 h-fit w-120 rounded-2xl border-2 border-black p-8 shadow-2xl">
-        <div className="mb-8 text-center">
-          <h1 className="mb-2 text-3xl font-bold text-slate-800">
-            Create a Class
-          </h1>
-          <p className="text-sm text-slate-500">
-            Enter a name for your new class
-          </p>
-        </div>
+    <div className="min-h-screen bg-gradient-to-br from-slate-50 to-slate-100 px-6 py-8">
+      <div className="mx-auto max-w-4xl">
+        <div className="rounded-xl bg-white p-8 shadow-md">
+          {/* Header */}
+          <div className="mb-8">
+            <h1 className="mb-2 text-3xl font-bold text-gray-900">
+              Create a New Class
+            </h1>
+            <p className="text-gray-600">
+              Fill in the details to create your class
+            </p>
+          </div>
 
-        <div className="space-y-4">
-          <div className="grid grid-cols-2 gap-x-6 gap-y-4">
-            {fields.map((field: Field) => {
-              const isWide =
-                field === "title" ||
-                field === "description" ||
-                field === "instructor";
+          {/* Form */}
+          <div className="space-y-6">
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+              {fields.map((field: Field) => {
+                const isWide =
+                  field === "title" ||
+                  field === "description" ||
+                  field === "instructor";
 
-              return (
-                <div
-                  key={field}
-                  className={`flex flex-col ${isWide ? "col-span-2" : ""}`}
-                >
-                  <label
-                    htmlFor={`${field}`}
-                    className="mb-2 text-xs font-medium text-slate-700"
+                return (
+                  <div
+                    key={field}
+                    className={`flex flex-col ${isWide ? "md:col-span-2" : ""}`}
                   >
-                    {labels[field]}
-                  </label>
-                  {field === "subject" ? (
-                    <select
-                      id="subject"
-                      name="subject"
-                      value={form.subject}
-                      className={`h-8 w-full rounded-sm border border-black px-4 text-xs focus:ring focus:ring-blue-500 focus:outline-none ${form.subject === "" ? "text-slate-400" : "text-slate-900"}`}
-                      onChange={handleChange}
+                    <label
+                      htmlFor={`${field}`}
+                      className="mb-2 text-sm font-semibold text-gray-700"
                     >
-                      <option value="" disabled>
-                        Select
-                      </option>
-                      <option value="math">Mathematics</option>
-                      <option value="physics">Physics</option>
-                      <option value="biology">Biology</option>
-                      <option value="chemistry">Chemistry</option>
-                      <option value="english">English</option>
-                      <option value="computer-science">Computer Science</option>
-                    </select>
-                  ) : field === "start_time" || field === "end_time" ? (
-                    <div>
+                      {labels[field]}
+                    </label>
+                    {field === "subject" ? (
+                      <select
+                        id="subject"
+                        name="subject"
+                        value={form.subject}
+                        className={`rounded-lg border border-gray-300 px-4 py-2.5 text-sm transition-all focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 focus:outline-none ${
+                          form.subject === ""
+                            ? "text-gray-400"
+                            : "text-gray-900"
+                        }`}
+                        onChange={handleChange}
+                      >
+                        <option value="" disabled>
+                          Select a subject
+                        </option>
+                        <option value="math">Mathematics</option>
+                        <option value="physics">Physics</option>
+                        <option value="biology">Biology</option>
+                        <option value="chemistry">Chemistry</option>
+                        <option value="english">English</option>
+                        <option value="computer-science">
+                          Computer Science
+                        </option>
+                      </select>
+                    ) : field === "start_time" || field === "end_time" ? (
                       <input
                         id={field}
                         type="datetime-local"
                         name={field}
                         value={form[field]}
-                        placeholder={`e.g., ${placeholderData[field]}`}
                         onChange={(e) => handleChange(e)}
-                        className="h-8 w-full rounded-sm border px-4 py-3 text-xs placeholder:text-slate-500/60 focus:ring focus:ring-blue-500 focus:outline-none"
+                        className="rounded-lg border border-gray-300 px-4 py-2.5 text-sm text-gray-900 transition-all focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 focus:outline-none"
                       />
-                    </div>
-                  ) : (
-                    <div>
+                    ) : (
                       <input
                         id={field}
                         type="text"
@@ -207,48 +210,73 @@ const CreateClass = () => {
                         value={form[field]}
                         placeholder={`e.g., ${placeholderData[field]}`}
                         onChange={(e) => handleChange(e)}
-                        className="h-8 w-full rounded-sm border px-4 py-3 text-xs placeholder:text-slate-500/60 focus:ring focus:ring-blue-500 focus:outline-none"
+                        className="rounded-lg border border-gray-300 px-4 py-2.5 text-sm text-gray-900 transition-all placeholder:text-gray-400 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 focus:outline-none"
                       />
-                    </div>
-                  )}
-                </div>
-              );
-            })}
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+
             {duration && (
-              <span className="col-span-2 w-full text-xs text-slate-400">
-                Duration: {duration}
-              </span>
-            )}
-          </div>
-
-          <div className="flex w-full flex-col gap-2">
-            <button
-              type="button"
-              onClick={() => setOptional(!optional)}
-              className={`cursor-pointer self-start text-sm font-medium text-slate-700 ${optional ? "text-blue-500" : ""}`}
-            >
-              Optional:
-            </button>
-
-            {optional && (
-              <div>
-                <OptionalElements
-                  optionalElements={optionalFormElements}
-                  handleChange={handleChange}
-                />
+              <div className="flex items-center gap-2 rounded-lg bg-indigo-50 px-4 py-3">
+                <span className="text-xl">⏱️</span>
+                <span className="text-sm font-medium text-indigo-900">
+                  Duration: {duration}
+                </span>
               </div>
             )}
+
+            {/* Optional Section */}
+            <div className="rounded-lg border border-gray-200 bg-gray-50 p-6">
+              <button
+                type="button"
+                onClick={() => setOptional(!optional)}
+                className="flex w-full items-center justify-between text-left transition-colors hover:text-indigo-600"
+              >
+                <div className="flex items-center gap-2">
+                  <span className="text-lg font-semibold text-gray-900">
+                    Optional Information
+                  </span>
+                  {optional && (
+                    <span className="rounded-full bg-indigo-100 px-2 py-0.5 text-xs font-semibold text-indigo-700">
+                      Expanded
+                    </span>
+                  )}
+                </div>
+                <span
+                  className={`text-2xl transition-transform ${optional ? "rotate-180" : ""}`}
+                >
+                  ▼
+                </span>
+              </button>
+
+              {optional && (
+                <div className="mt-6">
+                  <OptionalElements
+                    optionalElements={optionalFormElements}
+                    handleChange={handleChange}
+                  />
+                </div>
+              )}
+            </div>
+
+            {/* Submit Button */}
+            <button
+              type="submit"
+              className={`flex w-full items-center justify-center gap-2 rounded-lg py-3 font-semibold text-white shadow-md transition-all ${
+                required
+                  ? "cursor-pointer bg-indigo-600 hover:bg-indigo-700 hover:shadow-lg"
+                  : "cursor-not-allowed bg-gray-400"
+              }`}
+              onClick={handleSubmit}
+              disabled={!required}
+            >
+              <span className="text-lg">✓</span>
+              Create Class
+            </button>
           </div>
         </div>
-
-        <button
-          type="submit"
-          className={`mt-4 w-full transform rounded-lg bg-linear-to-r py-3 font-semibold text-white shadow-lg ${required ? "cursor-pointer from-blue-600 to-blue-700 transition-all duration-200 hover:-translate-y-0.5 hover:from-blue-700 hover:to-blue-800 hover:shadow-xl active:translate-y-0" : "cursor-normal from-gray-500 to-gray-600"}`}
-          onClick={handleSubmit}
-          disabled={!required}
-        >
-          Create Class
-        </button>
       </div>
     </div>
   );
