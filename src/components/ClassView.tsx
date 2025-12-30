@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useParams } from "react-router";
 import type { BackendClass } from "../dummy/classes";
 import { getTime } from "../utils/helper";
+import Loading from "./Loading";
 
 const ClassView = () => {
   const [cls, setCls] = useState<BackendClass | null>(null);
@@ -17,80 +18,204 @@ const ClassView = () => {
     const load = async () => {
       const result = await getClass();
 
-      // TODO: could this be done better
       setCls(result.parsedClass);
     };
 
     load();
   }, [classId]);
 
-  useEffect(() => {
-    console.log("cls: ", cls);
-  }, [cls]);
-
   if (!cls) {
-    return;
+    return <Loading />;
   }
 
+  const getDifficultyColor = (difficulty: string) => {
+    switch (difficulty.toLocaleLowerCase()) {
+      case "beginner":
+        return "bg-green-100 text-green-800";
+      case "intermediate":
+        return "bg-yellow-100 text-yellow-800";
+      case "advanced":
+        return "bg-red-100 text-red-800";
+      default:
+        return "bg-gray-100 text-gray-800";
+    }
+  };
+
+  const getStatusColor = (status: string) => {
+    switch (status.toLowerCase()) {
+      case "active":
+        return "bg-green-100 text-green-800";
+      case "upcoming":
+        return "bg-blue-100 text-blue-800";
+      case "completed":
+        return "bg-gray-100 text-gray-800";
+      // TODO: add diffent color for draft and archive
+      case "draft":
+        return "bg-gray-100 text-gray-800";
+      case "archive":
+        return "bg-gray-100 text-gray-800";
+      default:
+        return "bg-gray-100 text-gray-800";
+    }
+  };
+
   return (
-    <div className="px-12">
-      <div className="flex w-full justify-between">
-        <div>Class Code: {cls.class_code}</div>
-        <div>Status: {cls.status}</div>
-      </div>
-      <div className="my-8 flex flex-col gap-1">
-        <h1 className="text-xl font-semibold">Title: {cls.title}</h1>
-        <h2 className="text-lg">Subject: {cls.subject}</h2>
-        <h3 className="text-sm">Instructor: {cls.instructor}</h3>
-      </div>
-      <div className="border-t pt-8">
-        <div className="flex w-3/4 justify-between">
-          <span>
-            🕛 {getTime(cls.start_time)} - {getTime(cls.end_time)}
-          </span>
-          <span>|</span>
-          <span>{cls.duration}</span>
-          <span>|</span>
-          <span>{cls.primary_language}</span>
-          <span>|</span>
-          <span className="uppercase">{cls.difficulty}</span>
-          <span>|</span>
-          <span>{cls.no_of_students} students</span>
+    <div className="min-h-screen bg-linear-to-br from-slate-50 to-slate-100 px-6 py-8 md:px-12">
+      <div className="mx-auto max-w-7xl">
+        {/* Header Section  */}
+        <div className="mb-8 rounded-xl bg-white p-6 shadow-md">
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-4">
+            <div className="flex items-center gap-3">
+              <span className="rounded-lg bg-indigo-100 px-4 py-2 font-mono font-semibold text-indigo-700">
+                Class Code: {cls.class_code}
+              </span>
+              <span
+                className={`rounded-lg px-4 py-2 text-sm font-semibold ${getStatusColor(cls.status)}`}
+              >
+                Status: {cls.status}
+              </span>
+            </div>
+          </div>
+
+          <div className="space-y-2">
+            <h1 className="text-3xl font-bold text-gray-900">
+              Title: {cls.title}
+            </h1>
+            <div className="flex flex-wrap items-center gap-4 text-gray-600">
+              <div className="flex items-center gap-2">
+                <span className="text-lg">📚</span>
+                <span className="font-medium">{cls.subject}</span>
+              </div>
+              <span className="text-gray-300">.</span>
+              <div className="flex items-center gap-2">
+                <span className="text-lg">🧑‍🏫</span>
+                <span className="font-medium">{cls.instructor}</span>
+              </div>
+            </div>
+          </div>
         </div>
-      </div>
-      <div className="mt-8 flex w-full justify-between border-t pt-4">
-        <div>
-          <h2 className="mb-4 text-xl">Syllabus</h2>
-          {cls.syllabus.map((syl) => (
-            <div key={syl.order}>
-              <h3>{syl.title}</h3>
-              <p className="text-md">
-                {syl.topics.map((topic) => (
-                  <span key={topic}>{topic}</span>
+
+        {/* Class Details Section */}
+        <div className="mb-8 rounded-xl bg-white p-6 shadow-md">
+          <div className="flex flex-wrap items-center gap-6 text-sm">
+            <div className="flex items-center gap-2">
+              <span className="text-xl">🕛</span>
+              <span className="font-medium text-gray-700">
+                {getTime(cls.start_time)} - {getTime(cls.end_time)}
+              </span>
+            </div>
+            <span className="text-gray-300">|</span>
+            <div className="flex items-center gap-2">
+              <span className="text-xl">⏱️</span>
+              <span className="font-medium text-gray-700">{cls.duration}</span>
+            </div>
+            <span className="text-gray-300">|</span>
+            <div className="flex items-center gap-2">
+              <span className="text-xl">🌐</span>
+              <span className="font-medium text-gray-700">
+                {cls.primary_language}
+              </span>
+            </div>
+            <span className="text-gray-300">|</span>
+            <span
+              className={`rounded-md px-3 py-1 text-xs font-semibold uppercase ${getDifficultyColor(cls.difficulty)}`}
+            >
+              {cls.difficulty}
+            </span>
+            <span className="text-gray-300">|</span>
+            <div className="flex items-center gap-2">
+              <span className="text-xl">👥</span>
+              <span className="font-medium text-gray-700">
+                {cls.no_of_students} students
+              </span>
+            </div>
+          </div>
+        </div>
+
+        {/* Three Column Section */}
+        <div className="grid gap-8 lg:grid-cols-3">
+          <div className="rounded-xl bg-white p-6 shadow-md lg:col-span-2">
+            <h2 className="mb-6 flex items-center gap-2 text-2xl font-bold text-gray-900">
+              <span className="text-2xl">📖</span>
+              Syllabus
+            </h2>
+            <div className="space-y-6">
+              {cls.syllabus.map((syl) => (
+                <div
+                  key={syl.order}
+                  className="rounded-lg border border-gray-200 bg-gray-50 p-4 transition-shadow hover:shadow-md"
+                >
+                  <h3 className="mb-3 font-semibold text-gray-900">
+                    {syl.order}. {syl.title}
+                  </h3>
+                  <div className="flex flex-wrap gap-2">
+                    {syl.topics.map((topic) => (
+                      <span
+                        key={topic}
+                        className="rounded-full bg-indigo-50 px-3 py-1 text-sm text-indigo-700"
+                      >
+                        {topic}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Sidebar */}
+          <div className="space-y-8">
+            {/* Prerequisites */}
+            <div className="rounded-xl bg-white p-6 shadow-md">
+              <h2 className="mb-4 flex items-center gap-2 text-xl font-bold text-gray-900">
+                <span className="text-xl">✔️</span>
+                Prerequisites
+              </h2>
+              <div className="space-y-2">
+                {cls.pre_req.map((sub) => (
+                  <div
+                    key={sub}
+                    className="flex items-center gap-2 text-gray-700"
+                  >
+                    <div className="mt-1 text-indigo-600">•</div>
+                    <p className="text-sm">{sub}</p>
+                  </div>
                 ))}
-              </p>
+              </div>
             </div>
-          ))}
-        </div>
-        <div>
-          <h2 className="mb-4 text-xl">Prerequisites</h2>
-          {cls.pre_req.map((sub) => (
-            <div key={sub}>
-              <p>{sub}</p>
+
+            {/* References */}
+
+            <div className="rounded-xl bg-white p-6 shadow-md">
+              <h2 className="mb-4 flex items-center gap-2 text-xl font-bold text-gray-900">
+                <span className="text-xl">📚</span>
+                References
+              </h2>
+
+              <div className="space-y-4">
+                {cls.reference_links.map((link) => (
+                  <div
+                    key={link.title}
+                    className="rounded-lg border border-gray-200 bg-gray-50 p-4"
+                  >
+                    <span className="mb-1 inline-block rounded bg-purple-100 px-2 py-1 text-xs font-semibold text-purple-700">
+                      {link.type}
+                    </span>
+                    <h4 className="mb-1 font-semibold text-gray-900">
+                      {link.title}
+                    </h4>
+                    <p className="mb-1 text-sm text-gray-600">{link.author}</p>
+                    <p className="mb-1 text-sm text-gray-600">{link.source}</p>
+                    {link.note && (
+                      <p className="text-xs text-gray-500 italic">
+                        {link.note}
+                      </p>
+                    )}
+                  </div>
+                ))}
+              </div>
             </div>
-          ))}
-        </div>
-        <div>
-          <h2 className="mb-4 text-xl">References</h2>
-          {cls.reference_links.map((link) => (
-            <div key={link.title}>
-              <span>{link.type}</span>
-              <h4>{link.title}</h4>
-              <p>{link.author}</p>
-              <p>{link.source}</p>
-              <p>{link.note}</p>
-            </div>
-          ))}
+          </div>
         </div>
       </div>
     </div>
