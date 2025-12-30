@@ -1,18 +1,17 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
 import { useAuth } from "../context/useAuth";
-import { type Class } from "../dummy/classes";
-import { upcomingClasses } from "../dummy/upcomingClasses";
+import { type BackendClass, type Class } from "../dummy/classes";
 import ClassCard from "./ClassCard";
 import StartClassCard from "./StartClassCard";
 
 const TeacherView = () => {
   const [classes, setClasses] = useState<Class[] | undefined>(undefined);
+  const [upcomingClasses, setUpcomingClasses] = useState<BackendClass[] | null>(
+    null,
+  );
   const { user } = useAuth();
 
-  // TODO: If student is logged in. This page should not be accessible.
-  // TODO: Fetch classes for the specific teacher. Only their classes should be available.
-  // TODO: Under an option they can browse all the classes active/archived.
   useEffect(() => {
     const getClasses = async () => {
       const res = await fetch("http://localhost:3000/api/classes");
@@ -22,14 +21,24 @@ const TeacherView = () => {
       return result;
     };
 
+    const getUpcoming = async () => {
+      const res = await fetch(`http://localhost:3000/api/classes/${user?.id}`);
+
+      const result = res.json();
+
+      return result;
+    };
     const load = async () => {
       const result = await getClasses();
+      const upcoming = await getUpcoming();
 
-      setClasses(result);
+      setClasses(result.classes);
+
+      setUpcomingClasses(upcoming.parsedClasses);
     };
 
     load();
-  }, []);
+  }, [user]);
 
   return (
     user?.role !== "student" && (

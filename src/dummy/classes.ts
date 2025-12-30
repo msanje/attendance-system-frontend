@@ -15,6 +15,25 @@ export type Reference = {
   note: string;
 };
 
+export type BackendClass = {
+  id: string;
+  subject: string;
+  status: ClassStatus;
+  title: string;
+  description: string;
+  instructor: string;
+  no_of_students: number | null;
+  start_time: number; // epoch ms
+  end_time: number; // epoch ms
+  duration: string; // e.g. "45mins"
+  // Optional data
+  pre_req: string[];
+  syllabus: SyllabusItem[];
+  reference_links: Reference[];
+  primary_language: string;
+  difficulty: DifficultyLevel;
+};
+
 export type Class = {
   id: string;
   subject: string;
@@ -26,6 +45,7 @@ export type Class = {
   startTime: number; // epoch ms
   endTime: number; // epoch ms
   duration: string; // e.g. "45mins"
+  // Optional data
   preReq: string[];
   syllabus: SyllabusItem[];
   references: Reference[];
