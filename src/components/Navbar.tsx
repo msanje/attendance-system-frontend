@@ -2,17 +2,18 @@ import Clock from "./Clock";
 import Profile from "./Profile";
 import Welcome from "./Welcome";
 
+// Navbar Component
 const Navbar = () => {
   return (
-    <div className="flex h-12 w-full items-center justify-between px-12">
-      <div className="w-48">
-        <Clock />
-      </div>
-      <div className="w-48">
-        <Welcome />
-      </div>
-      <div className="flex w-48 justify-center">
-        <div>
+    <div className="border-b border-gray-200 bg-white shadow-sm">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6 md:px-12">
+        <div className="flex-1">
+          <Clock />
+        </div>
+        <div className="flex-1">
+          <Welcome />
+        </div>
+        <div className="flex flex-1 justify-end">
           <Profile />
         </div>
       </div>

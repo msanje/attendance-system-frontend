@@ -23,11 +23,18 @@ const Clock = () => {
   }, []);
 
   return (
-    <div className="flex gap-2 text-sm text-black">
-      <span>
-        {date} {time}
-      </span>
-      <span>{day}</span>
+    <div className="flex items-center gap-3 text-sm text-gray-600">
+      <div className="flex items-center gap-2">
+        <span className="text-lg">📅</span>
+        <span className="font-medium">{date}</span>
+      </div>
+      <span className="text-gray-300">•</span>
+      <div className="flex items-center gap-2">
+        <span className="text-lg">🕐</span>
+        <span className="font-medium">{time}</span>
+      </div>
+      <span className="text-gray-300">•</span>
+      <span className="font-medium text-indigo-600">{day}</span>
     </div>
   );
 };

@@ -14,17 +14,35 @@ const Profile = () => {
     }
   }, [user, navigate, loading, token]);
 
+  // Close dropdown when clicking outside
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      const target = event.target as HTMLElement;
+      if (!target.closest(".profile-container")) {
+        setShowDropdown(false);
+      }
+    };
+
+    if (showDropdown) {
+      document.addEventListener("mousedown", handleClickOutside);
+    }
+
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, [showDropdown]);
+
   return (
-    <div className="relative inline-block">
+    <div className="profile-container relative">
       <button
         type="button"
-        className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border-2 border-black bg-neutral-600"
+        className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-gradient-to-br from-indigo-500 to-indigo-600 font-semibold text-white shadow-md transition-all hover:shadow-lg"
         onClick={() => setShowDropdown(!showDropdown)}
       >
-        P
+        {/* TODO: Use something from the user */}
+        {"P"}
       </button>
-
-      {showDropdown && <Dropdown />}
+      {showDropdown && <Dropdown onClose={() => setShowDropdown(false)} />}
     </div>
   );
 };
