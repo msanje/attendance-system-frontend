@@ -185,10 +185,21 @@ app.get("/me", async (req, res) => {
 });
 
 // read
+app.get("/api/classes/:userId", (req, res) => {
+  const { userId } = req.params;
+
+  const classes = db
+    .prepare("SELECT * FROM classes WHERE created_by = ?")
+    .all(userId);
+
+  res.json({ classes });
+});
+
+// read
 app.get("/api/classes", (req, res) => {
   const classes = db.prepare("SELECT * FROM classes").all();
 
-  res.json(classes);
+  res.json({ classes });
 });
 
 // write
