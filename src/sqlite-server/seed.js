@@ -1,6 +1,6 @@
 import Database from "better-sqlite3";
-import students from "./data/students.js";
 import classes from "./data/classes.js";
+import students from "./data/students.js";
 import teachers from "./data/teachers.js";
 import users from "./data/users.js";
 
