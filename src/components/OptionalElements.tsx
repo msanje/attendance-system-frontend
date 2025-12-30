@@ -19,7 +19,7 @@ const OptionalElements = ({
   >({
     pre_req: 1,
     syllabus: 1,
-    references: 1,
+    reference_links: 1,
   });
 
   const [elementKeys, setElementKeys] = useState<
@@ -27,7 +27,7 @@ const OptionalElements = ({
   >({
     pre_req: [crypto.randomUUID()],
     syllabus: [crypto.randomUUID()],
-    references: [crypto.randomUUID()],
+    reference_links: [crypto.randomUUID()],
   });
 
   type OptionalFieldInput = Exclude<
@@ -54,7 +54,7 @@ const OptionalElements = ({
             const isWide =
               field === "pre_req" ||
               field === "syllabus" ||
-              field === "references";
+              field === "reference_links";
 
             return (
               <div
@@ -70,7 +70,7 @@ const OptionalElements = ({
 
                 {field === "pre_req" ||
                 field === "syllabus" ||
-                field === "references" ? (
+                field === "reference_links" ? (
                   <div className="flex flex-col gap-2">
                     {Array.from({ length: noOfElements[field] }).map((_, i) => {
                       const key = elementKeys[field][i];

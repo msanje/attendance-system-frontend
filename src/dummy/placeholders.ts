@@ -5,12 +5,12 @@ export type OptionalField = keyof typeof optionalData;
 export const optionalData = {
   pre_req: "Basic computer knowledge",
   syllabus: "Variables, functions, arrays, and DOM basics",
-  references: "MDN Web Docs, JavaScript.info",
+  reference_links: ["MDN Web Docs, JavaScript.info"],
   primary_language: "English",
   difficulty: "Easy",
 };
 
-export const labels: Record<Field | OptionalField, string> = {
+export const labels: Record<Field | OptionalField, string | string[]> = {
   class_code: "Class Code",
   subject: "Subject",
   title: "Title",
@@ -20,7 +20,7 @@ export const labels: Record<Field | OptionalField, string> = {
   end_time: "End Time",
   pre_req: "Prerequisites",
   syllabus: "Syllabus",
-  references: "References",
+  reference_links: ["References"],
   primary_language: "Primary Language",
   difficulty: "Difficulty",
 };
@@ -38,7 +38,7 @@ export const fields: Field[] = [
 export const optionalFields: OptionalField[] = [
   "pre_req",
   "syllabus",
-  "references",
+  "reference_links",
   "primary_language",
   "difficulty",
 ];
