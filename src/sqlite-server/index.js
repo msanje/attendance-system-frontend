@@ -202,6 +202,21 @@ app.get("/api/classes/:userId", (req, res) => {
   res.json({ parsedClasses });
 });
 
+app.get("/api/class/:classId", (req, res) => {
+  const { classId } = req.params;
+
+  const cls = db.prepare("SELECT * FROM classes WHERE id = ?").get(classId);
+
+  const parsedClass = {
+    ...cls,
+    pre_req: cls.pre_req ? JSON.parse(cls.pre_req) : [],
+    syllabus: cls.syllabus ? JSON.parse(cls.syllabus) : [],
+    reference_links: cls.reference_links ? JSON.parse(cls.reference_links) : [],
+  };
+
+  res.json({ parsedClass });
+});
+
 // read
 app.get("/api/classes", (req, res) => {
   const classes = db.prepare("SELECT * FROM classes").all();

@@ -17,6 +17,7 @@ export type Reference = {
 
 export type BackendClass = {
   id: string;
+  class_code: string;
   subject: string;
   status: ClassStatus;
   title: string;

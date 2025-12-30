@@ -2,6 +2,7 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { BrowserRouter, Route, Routes } from "react-router";
 import App from "./App.tsx";
+import ClassView from "./components/ClassView.tsx";
 import CreateClass from "./components/CreateClass.tsx";
 import Login from "./components/Login.tsx";
 import ProfilePage from "./components/ProfilePage.tsx";
@@ -26,6 +27,7 @@ createRoot(document.getElementById("root")!).render(
             <Route path="/teacher" element={<TeacherView />} />
             <Route path="/create" element={<CreateClass />} />
             <Route path="/profile" element={<ProfilePage />} />
+            <Route path="/class/:classId" element={<ClassView />} />
           </Route>
         </Routes>
       </AuthProvider>

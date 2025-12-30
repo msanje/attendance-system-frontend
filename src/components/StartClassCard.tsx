@@ -1,3 +1,4 @@
+import { Link } from "react-router";
 import type { BackendClass } from "../dummy/classes";
 import { getDate, getTime } from "../utils/helper";
 
@@ -21,9 +22,11 @@ const StartClassCard = ({ classes }: { classes: BackendClass[] | null }) => {
               <div className="flex justify-between p-4">
                 <div className="flex h-32 flex-col justify-between">
                   <div>
-                    <h1 className="mb-2 text-lg font-semibold text-shadow-md">
-                      Title: {cls.title}
-                    </h1>
+                    <Link to={`/class/${cls.id}`} className="block">
+                      <h1 className="mb-2 text-lg font-semibold text-shadow-md">
+                        Title: {cls.title}
+                      </h1>
+                    </Link>
                     <h2 className="text-xs">Subject: {cls.subject}</h2>
                     <p className="mb-2 text-sm">Instructor: {cls.instructor}</p>
                   </div>
