@@ -15,25 +15,20 @@ const TeacherView = () => {
   useEffect(() => {
     const getClasses = async () => {
       const res = await fetch("http://localhost:3000/api/classes");
-
       const result = res.json();
-
       return result;
     };
 
     const getUpcoming = async () => {
       const res = await fetch(`http://localhost:3000/api/classes/${user?.id}`);
-
       const result = res.json();
-
       return result;
     };
+
     const load = async () => {
       const result = await getClasses();
       const upcoming = await getUpcoming();
-
       setClasses(result.classes);
-
       setUpcomingClasses(upcoming.parsedClasses);
     };
 
@@ -42,23 +37,62 @@ const TeacherView = () => {
 
   return (
     user?.role !== "student" && (
-      <div className="flex justify-between">
-        <div className="custom-scrollbar h-150 overflow-y-auto p-4">
-          {classes && <ClassCard classes={classes} />}
-        </div>
+      <div className="min-h-screen bg-gradient-to-br from-slate-50 to-slate-100 px-6 py-8 md:px-12">
+        <div className="mx-auto max-w-7xl">
+          {/* Header Section */}
+          <div className="mb-8 flex items-center justify-between">
+            <div>
+              <h1 className="text-3xl font-bold text-gray-900">
+                Teacher Dashboard
+              </h1>
+              <p className="mt-2 text-gray-600">
+                Manage your classes and upcoming sessions
+              </p>
+            </div>
+            <Link
+              to={"/create"}
+              className="flex items-center gap-2 rounded-lg bg-indigo-600 px-6 py-3 font-semibold text-white shadow-md transition-all hover:bg-indigo-700 hover:shadow-lg"
+            >
+              <span className="text-xl">➕</span>
+              Create Class
+            </Link>
+          </div>
 
-        <Link
-          to={"/create"}
-          type="button"
-          className="h-8 w-28 cursor-pointer self-center rounded-md border-2 bg-gray-400 text-center"
-        >
-          Create Class
-        </Link>
+          {/* Main Grid Layout */}
+          <div className="grid gap-8 lg:grid-cols-3">
+            {/* All Classes Section */}
+            <div className="rounded-xl bg-white p-6 shadow-md lg:col-span-2">
+              <h2 className="mb-6 flex items-center gap-2 text-2xl font-bold text-gray-900">
+                <span className="text-2xl">📚</span>
+                All Classes
+              </h2>
+              <div className="custom-scrollbar max-h-[600px] space-y-4 overflow-y-auto pr-2">
+                {classes ? (
+                  <ClassCard classes={classes} />
+                ) : (
+                  <div className="flex items-center justify-center py-12">
+                    <p className="text-gray-500">Loading classes...</p>
+                  </div>
+                )}
+              </div>
+            </div>
 
-        <div className="flex flex-col gap-2">
-          <h1 className="text-xl">Your Upcoming Classes: </h1>
-          <div className="custom-scrollbar h-135 overflow-y-auto p-4">
-            <StartClassCard classes={upcomingClasses} />
+            {/* Upcoming Classes Sidebar */}
+            <div className="rounded-xl bg-white p-6 shadow-md">
+              <h2 className="mb-6 flex items-center gap-2 text-xl font-bold text-gray-900">
+                <span className="text-xl">🕐</span>
+                Upcoming Classes
+              </h2>
+              <div className="custom-scrollbar max-h-[600px] space-y-4 overflow-y-auto pr-2">
+                {upcomingClasses ? (
+                  <StartClassCard classes={upcomingClasses} />
+                ) : (
+                  <div className="flex items-center justify-center py-12">
+                    <p className="text-gray-500">Loading...</p>
+                  </div>
+                )}
+              </div>
+            </div>
           </div>
         </div>
       </div>
